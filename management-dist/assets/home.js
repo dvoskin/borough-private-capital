@@ -1,12 +1,12 @@
-/* Borough Property Management: page behavior. No dependencies. */
+/* Martingale Property Management: page behavior. No dependencies. */
 (function () {
   "use strict";
 
-  // ---- Config: wire these before launch ----
+  // ---- Configure before launch ----
   var CONFIG = {
-    leadEndpoint: "",          // POST JSON here (CRM webhook, Formspree, Zapier, etc). Empty = saved locally for testing.
-    minFee: 750,               // full management monthly minimum
-    tiers: [                   // full management rate by unit count
+    leadEndpoint: "",   // POST JSON here (CRM webhook). Empty = saved in this browser only, for testing.
+    minFee: 750,
+    tiers: [
       { min: 3, max: 20, rate: 0.06 },
       { min: 21, max: 60, rate: 0.05 },
       { min: 61, max: 99999, rate: 0.04 }
@@ -14,12 +14,43 @@
   };
   var OPEN_DATA = "https://data.cityofnewyork.us/resource/";
 
+  // Plain language definitions shown in tooltips
+  var TIPS = {
+    hpd: ["HPD", "New York City Department of Housing Preservation and Development. Enforces the Housing Maintenance Code and runs annual property registration."],
+    dob: ["DOB", "New York City Department of Buildings. Enforces the building code and issues permits, inspections and sign offs."],
+    ecb: ["ECB", "Building violations with civil penalties, heard at the Office of Administrative Trials and Hearings (formerly the Environmental Control Board)."],
+    dhcr: ["DHCR", "New York State Division of Housing and Community Renewal. Oversees rent stabilization, including annual rent registration."],
+    dobnow: ["DOB NOW", "The Department of Buildings online system for permit applications, filings and inspections."],
+    certify: ["Certification of Correction", "A filing that proves a violation was corrected. Most violations remain open until one is filed and accepted."],
+    ll84: ["Local Law 84", "Annual energy and water benchmarking for buildings over 25,000 square feet."],
+    ll97: ["Local Law 97", "Carbon emissions limits for buildings over 25,000 square feet, with an annual report. Limits tighten in 2030."],
+    ll152: ["Local Law 152", "Periodic gas piping inspection by a licensed master plumber, on a four year cycle set by community district."],
+    fisp: ["Facade Inspection", "The Facade Inspection and Safety Program (Local Law 11) for buildings over six stories, on a five year cycle."],
+    stabilized: ["Rent Stabilized", "Units whose rents and renewals are regulated by New York State law. Leases need specific riders and registration."],
+    rentcontrol: ["Jersey City Rent Control", "Covered buildings file an annual registration statement with the Office of Landlord Tenant Relations, including rents and proof of insurance."],
+    njreg: ["Landlord Registration", "New Jersey requires a registration statement for rental dwellings, filed with the municipality or, for three or more units, with the state."],
+    leadsafe: ["Lead Safe Certification", "New Jersey requires lead paint inspection of most rental units built before 1978, including at tenant turnover."],
+    njdca: ["Multiple Dwelling Inspection", "The New Jersey Department of Community Affairs registers and periodically inspects buildings with three or more units."],
+    jcheat: ["Heat Season", "Jersey City's property maintenance code sets minimum indoor temperatures during the heating season."],
+    classA: ["Class A: Non Hazardous", "Usually 90 days to correct. Examples include minor leaks or missing signage."],
+    classB: ["Class B: Hazardous", "Usually 30 days to correct. Examples include missing smoke detectors or defective doors."],
+    classC: ["Class C: Immediately Hazardous", "Usually 24 hours to correct. Examples include no heat or hot water, or lead paint hazards. Some items have different windows."],
+    collected: ["Collected Rent", "The fee applies only to rent actually received, not rent billed. Vacant units carry no management fee."],
+    illustrative: ["Illustrative", "Sample figures that show the kind of work and reporting we provide. They are not results from a specific client building."],
+    survey: ["Source", "Buildium 2026 Rental Owners Survey of 300 small portfolio owners. Owners could select more than one reason."]
+  };
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function track(name, data) { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: name }, data || {})); }
 
-  function track(name, data) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(Object.assign({ event: name }, data || {}));
+  // ---- Snackbar ----
+  var snack = $("#snackbar"), snackT;
+  function snackbar(msg) {
+    snack.textContent = msg;
+    snack.classList.add("is-on");
+    clearTimeout(snackT);
+    snackT = setTimeout(function () { snack.classList.remove("is-on"); }, 5000);
   }
 
   function postLead(payload) {
@@ -27,40 +58,78 @@
     payload.at = new Date().toISOString();
     track("lead_submit", { lead_type: payload.type });
     if (!CONFIG.leadEndpoint) {
-      try {
-        var all = JSON.parse(localStorage.getItem("borough_leads") || "[]");
-        all.push(payload);
-        localStorage.setItem("borough_leads", JSON.stringify(all));
-      } catch (e) { /* storage blocked: fine for a test */ }
+      try { var all = JSON.parse(localStorage.getItem("martingale_leads") || "[]"); all.push(payload); localStorage.setItem("martingale_leads", JSON.stringify(all)); } catch (e) {}
       return Promise.resolve();
     }
-    return fetch(CONFIG.leadEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (r) { if (!r.ok) throw new Error("Lead post failed"); });
+    return fetch(CONFIG.leadEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error("Lead post failed"); });
   }
 
-  // ---- Draft placeholders toggle (local / ?draft only) ----
-  var isDraft = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]draft\b/.test(location.search);
-  if (isDraft) document.body.classList.add("is-draft");
+  // ---- Placeholder view (local or ?draft) ----
+  if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.body.classList.add("is-draft");
   var chip = $("#draftChip");
-  if (chip) chip.addEventListener("click", function () {
+  chip.addEventListener("click", function () {
     var on = document.body.classList.toggle("show-ph");
     chip.setAttribute("aria-pressed", String(on));
-    chip.querySelector("span").textContent = on ? "Hide Placeholders" : "Show Placeholders";
   });
 
-  // ---- Header + mobile bar ----
-  var header = $(".header"), mbar = $("#mbar"), hero = $(".hero");
-  function onScroll() {
-    var y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 8);
-    if (mbar && hero) {
-      var past = y > hero.offsetTop + hero.offsetHeight - 200;
-      var atForm = $("#proposal").getBoundingClientRect().top < window.innerHeight * 0.6 && $("#proposal").getBoundingClientRect().bottom > 0;
-      mbar.classList.toggle("is-on", past && !atForm);
+  // ---- Ripple on pressable surfaces ----
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest(".btn, .chip, .seg button, .fab, .icon-btn, .drawer__item, .nav a, .faq summary");
+    if (!el || el.disabled) return;
+    var r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    var s = document.createElement("span");
+    s.className = "ripple";
+    s.style.width = s.style.height = d + "px";
+    s.style.left = (e.clientX - r.left - d / 2) + "px";
+    s.style.top = (e.clientY - r.top - d / 2) + "px";
+    el.appendChild(s);
+    setTimeout(function () { s.remove(); }, 550);
+  });
+
+  // ---- Tooltips: hover or focus on desktop, tap to toggle on touch, Escape to close ----
+  var tip = $("#tooltip"), tipFor = null;
+  function showTip(el) {
+    var t = TIPS[el.getAttribute("data-tip")];
+    if (!t) return;
+    tip.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = t[0];
+    tip.appendChild(b); tip.appendChild(document.createTextNode(t[1]));
+    tip.classList.add("is-on");
+    el.setAttribute("aria-describedby", "tooltip");
+    tipFor = el;
+    var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, m = 12;
+    var left = Math.min(Math.max(m, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - m);
+    var top = r.bottom + 8;
+    if (top + th > window.innerHeight - m) top = r.top - th - 8;
+    tip.style.transform = "translate(" + Math.round(left) + "px," + Math.round(Math.max(m, top)) + "px)";
+  }
+  function hideTip() {
+    if (tipFor) tipFor.removeAttribute("aria-describedby");
+    tip.classList.remove("is-on"); tipFor = null;
+  }
+  var hoverCapable = window.matchMedia("(hover: hover)").matches;
+  $$("[data-tip]").forEach(function (el) {
+    if (hoverCapable) {
+      el.addEventListener("mouseenter", function () { showTip(el); });
+      el.addEventListener("mouseleave", hideTip);
     }
+    el.addEventListener("focus", function () { showTip(el); });
+    el.addEventListener("blur", hideTip);
+    el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (tipFor === el && !hoverCapable) hideTip(); else showTip(el); });
+  });
+  document.addEventListener("click", function (e) { if (tipFor && !e.target.closest("[data-tip]")) hideTip(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---- App bar elevation, FAB ----
+  var appbar = $(".appbar"), fab = $("#fab"), hero = $(".hero"), proposal = $("#proposal");
+  function onScroll() {
+    appbar.classList.toggle("is-raised", window.scrollY > 4);
+    var pr = proposal.getBoundingClientRect();
+    var past = hero.getBoundingClientRect().bottom < 0;
+    var atForm = pr.top < window.innerHeight * 0.85 && pr.bottom > 0;
+    fab.classList.toggle("is-on", past && !atForm);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -72,27 +141,16 @@
     drawer.setAttribute("aria-hidden", String(!open));
     menuBtn.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) $(".drawer__close", drawer).focus();
+    if (open) setTimeout(function () { $(".drawer__head .icon-btn", drawer).focus(); }, 50);
   }
   menuBtn.addEventListener("click", function () { setDrawer(true); });
   $$("[data-close]", drawer).forEach(function (el) { el.addEventListener("click", function () { setDrawer(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer.classList.contains("is-open")) { setDrawer(false); menuBtn.focus(); } });
 
-  // ---- Reveal below the fold ----
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".rv").forEach(function (el) { io.observe(el); });
-  } else {
-    $$(".rv").forEach(function (el) { el.classList.add("is-in"); });
-  }
-
-  // ---- CTA tracking ----
   $$("[data-track]").forEach(function (el) { el.addEventListener("click", function () { track("cta_click", { cta: el.getAttribute("data-track") }); }); });
 
   // =====================================================================
-  // Building Violation Check (NYC Open Data, live)
+  // Building Lookup (NYC Open Data, live)
   // =====================================================================
   var ABBR = { ST: "STREET", STR: "STREET", AVE: "AVENUE", AV: "AVENUE", PL: "PLACE", RD: "ROAD", BLVD: "BOULEVARD", PKWY: "PARKWAY", PKY: "PARKWAY", DR: "DRIVE", CT: "COURT", LN: "LANE", TER: "TERRACE", TERR: "TERRACE", HWY: "HIGHWAY", SQ: "SQUARE", E: "EAST", W: "WEST", N: "NORTH", S: "SOUTH", FT: "FORT", MT: "MOUNT" };
   function normStreet(s) {
@@ -111,44 +169,44 @@
   }
   function titleCase(s) { return String(s || "").toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }); }
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function ordinalStreet(s) {
+    return titleCase(s).replace(/\b(\d+)\b(?= (Street|Avenue|Place|Road|Drive|Court|Lane|Terrace))/g, function (n) {
+      var t = n % 100, u = n % 10;
+      return n + ((t > 10 && t < 14) ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th");
+    });
+  }
   function cleanDesc(d) {
-    // Skip the legal citation ("§ 27-2005 ADM CODE ...") and start at the instruction itself
     var s = String(d || "").replace(/\s+/g, " ").trim();
     var m = s.match(/\b(ABATE|REPAIR|REPLACE|PROVIDE|REMOVE|PROPERLY|TRACE|POST|FILE|ARRANGE|INSTALL|CORRECT|DISCONTINUE|MAINTAIN|PAINT|SUPPLY|OBTAIN|RESTORE|REGISTER|SEAL|CLEAN|LEGALIZE|FURNISH|ELIMINATE|INVESTIGATE|MAKE|KEEP)\b/i);
     if (m) s = s.slice(m.index);
-    s = s.replace(/\s*,?\s*located at\b.*$/i, function (x) { return x.length > 60 ? "" : x; });
-    return s.toLowerCase().replace(/\bapt\b/g, "apt.").replace(/^./, function (c) { return c.toUpperCase(); });
+    s = s.replace(/\s*,?\s*located at\b.*$/i, "");
+    s = s.toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); });
+    return s.length > 130 ? s.slice(0, 127).replace(/\s+\S*$/, "") + "..." : s;
   }
 
-  var checkForm = $("#checkForm"), statusEl = $("#checkStatus"), resultEl = $("#checkResult");
+  var lookupForm = $("#lookupForm"), msg = $("#lookupMsg"), result = $("#lookupResult"), prog = $("#lookupProgress");
   var lastCheck = null;
+  function setMsg(html) { msg.innerHTML = html; msg.classList.toggle("is-on", !!html); }
+  function fieldError(id, on) { $("#" + id).closest(".tf").classList.toggle("is-error", on); }
 
-  function setStatus(html) { statusEl.innerHTML = html; statusEl.classList.toggle("is-on", !!html); }
-
-  checkForm.addEventListener("submit", function (e) {
+  lookupForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var hn = $("#hn").value.trim().toUpperCase(), st = $("#st").value.trim(), boro = $("#boro").value;
-    $("#hn").setAttribute("aria-invalid", String(!hn));
-    $("#st").setAttribute("aria-invalid", String(!st));
-    if (!hn || !st) { setStatus("Enter the building number and street."); return; }
+    fieldError("hn", !hn); fieldError("st", !st);
+    if (!hn || !st) { setMsg("Enter the building number and street."); return; }
     var street = normStreet(st);
-    var tokens = street.split(" ").filter(function (t) { return t.length > 0; });
-    var like = tokens.map(function (t) { return "upper(streetname) like " + q("%" + t + "%"); }).join(" AND ");
-    var btn = checkForm.querySelector("button[type=submit]");
-    btn.disabled = true;
-    resultEl.classList.remove("is-on");
-    setStatus('<span class="spinner" aria-hidden="true"></span>Reading city records for ' + titleCase(hn + " " + street) + "...");
-    track("check_start", { boro: boro });
+    var like = street.split(" ").map(function (t) { return "upper(streetname) like " + q("%" + t + "%"); }).join(" AND ");
+    var btn = lookupForm.querySelector("button[type=submit]");
+    btn.disabled = true; prog.classList.add("is-on");
+    result.classList.remove("is-on"); setMsg("");
+    track("lookup_start", { boro: boro });
 
     soql("kj4p-ruqc", {
       "$select": "buildingid,bin,housenumber,streetname,boro,legalclassa,legalclassb,legalstories,dobbuildingclass",
       "$where": "boroid=" + q(boro) + " AND housenumber=" + q(hn) + " AND (upper(streetname)=" + q(street) + " OR (" + like + "))",
       "$limit": "10"
     }).then(function (rows) {
-      if (!rows.length) {
-        setStatus("We couldn't find that address in the city's building records. Check the spelling, or try the street's full name (for example, Avenue J, East 21 Street). Some one and two family homes aren't listed.");
-        return null;
-      }
+      if (!rows.length) { setMsg("We could not find that address in city building records. Check the spelling, or use the full street name, such as Avenue J or East 21 Street. Some one and two family homes are not listed."); return null; }
       var b = rows.filter(function (r) { return r.streetname === street; })[0] || rows[0];
       var hpdWhere = "violationstatus='Open' AND buildingid=" + q(b.buildingid);
       return Promise.all([
@@ -158,73 +216,57 @@
         b.bin ? soql("6bgk-3dad", { "$select": "count(*) as n, sum(balance_due) as due", "$where": "bin=" + q(b.bin) + " AND ecb_violation_status='ACTIVE'" }) : Promise.resolve([{ n: 0, due: 0 }])
       ]).then(function (res) { render(b, res); });
     }).catch(function () {
-      setStatus('The city\'s data service didn\'t answer just now. Try again in a minute, or <a class="link-arrow" href="#proposal">send us the address</a> and we\'ll pull it for you.');
-    }).then(function () { btn.disabled = false; });
+      setMsg('City records did not respond. Please try again shortly, or <a href="#proposal">send us the address</a> and we will review it.');
+    }).then(function () { btn.disabled = false; prog.classList.remove("is-on"); });
   });
 
   function render(b, res) {
-    var byClass = { A: 0, B: 0, C: 0 };
-    res[0].forEach(function (r) { if (byClass.hasOwnProperty(r.class)) byClass[r.class] = +r.n; });
-    var dob = +(res[2][0] && res[2][0].n || 0);
-    var ecb = +(res[3][0] && res[3][0].n || 0);
-    var due = +(res[3][0] && res[3][0].due || 0);
-    var total = byClass.A + byClass.B + byClass.C + dob + ecb;
+    var c = { A: 0, B: 0, C: 0 };
+    res[0].forEach(function (r) { if (c.hasOwnProperty(r.class)) c[r.class] = +r.n; });
+    var dob = +((res[2][0] || {}).n || 0), ecb = +((res[3][0] || {}).n || 0), due = +((res[3][0] || {}).due || 0);
+    var total = c.A + c.B + c.C + dob + ecb;
     var units = (+b.legalclassa || 0) + (+b.legalclassb || 0);
-
-    var streetNice = titleCase(b.streetname).replace(/\b(\d+)\b(?= (Street|Avenue|Place|Road|Drive|Court|Lane|Terrace))/g, function (n) {
-      var t = n % 100, u = n % 10;
-      return n + ((t > 10 && t < 14) ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th");
-    });
-    $("#rAddr").textContent = b.housenumber + " " + streetNice + ", " + titleCase(b.boro);
+    $("#rAddr").textContent = b.housenumber + " " + ordinalStreet(b.streetname) + ", " + titleCase(b.boro);
     var prof = [];
-    if (units) prof.push(units + " units");
-    if (+b.legalstories) prof.push(b.legalstories + " stories");
-    if (b.dobbuildingclass) prof.push(titleCase(b.dobbuildingclass));
-    $("#rProfile").textContent = prof.join(" · ");
-    $("#rA").textContent = byClass.A; $("#rB").textContent = byClass.B; $("#rC").textContent = byClass.C;
+    if (units) prof.push(units + (units === 1 ? " Unit" : " Units"));
+    if (+b.legalstories) prof.push(b.legalstories + " Stories");
+    $("#rProfile").textContent = prof.join(", ");
+    $("#rA").textContent = c.A; $("#rB").textContent = c.B; $("#rC").textContent = c.C;
     $("#rDob").textContent = dob; $("#rEcb").textContent = ecb;
     $("#rEcbDue").textContent = "Penalties owed: " + money(due);
-
     var v;
-    if (total === 0) v = "<b>Clean record.</b> No open HPD, DOB or ECB violations right now. The Compliance Plan keeps it that way: we check weekly and file every annual registration before it's due.";
-    else if (byClass.C > 0) v = "<b>" + byClass.C + " immediately hazardous violation" + (byClass.C > 1 ? "s" : "") + ".</b> Class C conditions carry the shortest deadlines and daily penalties. Many may already be fixed and only need proof filed. We can start this week.";
-    else if (due > 0) v = "<b>" + money(due) + " in ECB penalties owed.</b> Some penalties can be reduced or dismissed once the condition is cured and certified. We'll show you which.";
-    else v = "<b>" + total + " open record" + (total > 1 ? "s" : "") + ".</b> Open violations show up in refinancing, insurance and sale due diligence. Most can be closed with a repair and the right filing.";
+    if (total === 0) v = "<b>No open violations on record.</b> The Compliance Plan keeps it that way with weekly monitoring and every annual filing made early.";
+    else if (c.C > 0) v = "<b>" + c.C + " immediately hazardous violation" + (c.C > 1 ? "s" : "") + ".</b> Class C conditions carry the shortest deadlines. Many may already be repaired and only need certification; we can begin this week.";
+    else if (due > 0) v = "<b>" + money(due) + " in ECB penalties outstanding.</b> Once a condition is cured and certified, some penalties may be reduced. We can review which apply.";
+    else v = "<b>" + total + " open record" + (total > 1 ? "s" : "") + ".</b> Open violations appear in refinancing, insurance and sale reviews. Most can be closed with a repair and the correct filing.";
     $("#rVerdict").innerHTML = v;
-
-    var recent = $("#rRecent");
-    recent.innerHTML = "";
+    var ul = $("#rRecent"); ul.innerHTML = "";
     res[1].forEach(function (r) {
       var li = document.createElement("li");
-      var tag = document.createElement("b");
-      tag.textContent = r.class;
-      tag.className = r.class === "C" ? "pill--red" : "pill--amber";
-      var span = document.createElement("span");
-      var d = cleanDesc(r.novdescription);
-      span.textContent = d.length > 140 ? d.slice(0, 137) + "..." : d;
-      li.appendChild(tag); li.appendChild(span);
-      recent.appendChild(li);
+      var bd = document.createElement("span");
+      bd.className = "badge " + (r.class === "C" ? "badge--err" : "badge--warn");
+      bd.textContent = r.class;
+      var sp = document.createElement("span"); sp.textContent = cleanDesc(r.novdescription);
+      li.appendChild(bd); li.appendChild(sp); ul.appendChild(li);
     });
-
-    lastCheck = { address: $("#rAddr").textContent, hpdA: byClass.A, hpdB: byClass.B, hpdC: byClass.C, dob: dob, ecb: ecb, ecbDue: due, units: units };
-    setStatus("");
-    resultEl.classList.add("is-on");
-    track("check_result", { total: total, class_c: byClass.C });
-    if (window.innerWidth < 920) resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    lastCheck = { address: $("#rAddr").textContent, hpdA: c.A, hpdB: c.B, hpdC: c.C, dob: dob, ecb: ecb, ecbDue: due, units: units };
+    result.classList.add("is-on");
+    track("lookup_result", { total: total, class_c: c.C });
+    if (window.innerWidth < 960) result.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   $("#planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = $("#planEmail");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { em.setAttribute("aria-invalid", "true"); em.focus(); return; }
-    em.setAttribute("aria-invalid", "false");
-    var form = e.target;
+    var em = $("#planEmail"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+    fieldError("planEmail", !ok);
+    if (!ok) { em.focus(); return; }
     postLead({ type: "violation_plan", email: em.value.trim(), check: lastCheck }).then(function () {
-      form.outerHTML = '<p class="tool__verdict" style="background:var(--green-lt)"><b>Your plan is on its way.</b> A partner will review these records and email you within one business day. <a class="link-arrow" href="#proposal" id="finishReview">Want a call too? Finish the review</a></p>';
+      snackbar("Thank you. A partner will email your written plan within one business day.");
       $("#wEmail").value = em.value.trim();
       if (lastCheck) $("#wAddr").value = lastCheck.address;
-      checkBox("need", "violations");
-    }).catch(function () { em.setAttribute("aria-invalid", "true"); });
+      pick("need", "violations", true);
+      em.value = "";
+    }).catch(function () { snackbar("Something went wrong. Please call us instead."); });
   });
 
   // =====================================================================
@@ -233,8 +275,7 @@
   var city = "nyc", type = "all";
   function filterCal() {
     $$("#calList .cal__item").forEach(function (li) {
-      var show = li.getAttribute("data-city") === city && (" " + li.getAttribute("data-types") + " ").indexOf(" " + type + " ") > -1;
-      li.hidden = !show;
+      li.hidden = !(li.getAttribute("data-city") === city && (" " + li.getAttribute("data-types") + " ").indexOf(" " + type + " ") > -1);
     });
     $$("#typeChips .chip").forEach(function (c) {
       var f = c.getAttribute("data-for");
@@ -242,42 +283,51 @@
       c.setAttribute("aria-pressed", String(c.getAttribute("data-type") === type));
     });
   }
-  $$("[data-city]").forEach(function (c) {
-    if (c.tagName !== "BUTTON") return;
-    c.addEventListener("click", function () {
-      city = c.getAttribute("data-city"); type = "all";
-      $$("button[data-city]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+  $$(".seg [data-city]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      city = b.getAttribute("data-city"); type = "all";
+      $$(".seg [data-city]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       filterCal();
     });
   });
   $$("#typeChips .chip").forEach(function (c) { c.addEventListener("click", function () { type = c.getAttribute("data-type"); filterCal(); }); });
 
   // =====================================================================
-  // Fee calculator
+  // Estimate
   // =====================================================================
   var unitsIn = $("#units"), rentIn = $("#rent");
-  function parseNum(s) { return +String(s).replace(/[^\d.]/g, "") || 0; }
+  function num(s) { return +String(s).replace(/[^\d.]/g, "") || 0; }
   function calc() {
-    var u = +unitsIn.value, r = parseNum(rentIn.value);
+    var u = +unitsIn.value, r = num(rentIn.value);
     $("#unitsOut").textContent = u;
+    unitsIn.style.setProperty("--p", ((u - unitsIn.min) / (unitsIn.max - unitsIn.min) * 100) + "%");
     var tier = CONFIG.tiers.filter(function (t) { return u >= t.min && u <= t.max; })[0] || CONFIG.tiers[0];
     var fee = Math.max(u * r * tier.rate, CONFIG.minFee);
     $("#feeOut").textContent = money(fee);
     $("#perOut").textContent = money(fee / u);
-    $$("#tiers li").forEach(function (li) { li.classList.toggle("is-on", u >= +li.getAttribute("data-min") && u <= +li.getAttribute("data-max")); });
+    $$("#tiers .tag").forEach(function (li) { li.classList.toggle("is-on", u >= +li.getAttribute("data-min") && u <= +li.getAttribute("data-max")); });
   }
   unitsIn.addEventListener("input", calc);
   rentIn.addEventListener("input", calc);
-  rentIn.addEventListener("blur", function () { var n = parseNum(rentIn.value); rentIn.value = n ? n.toLocaleString("en-US") : ""; calc(); });
+  rentIn.addEventListener("blur", function () { var n = num(rentIn.value); rentIn.value = n ? n.toLocaleString("en-US") : ""; calc(); });
   calc();
 
   // =====================================================================
-  // Proposal wizard
+  // Proposal wizard (chip groups, three steps)
   // =====================================================================
-  var step = 1, TOTAL = 4;
-  var wForm = $("#wForm"), wErr = $("#wErr"), wNext = $("#wNext"), wBack = $("#wBack");
-  function checkBox(name, value) { var el = wForm.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (el) el.checked = true; }
-  function checked(name) { return $$('input[name="' + name + '"]:checked', wForm).map(function (i) { return i.value; }); }
+  var wForm = $("#wForm"), wErr = $("#wErr"), wNext = $("#wNext"), wBack = $("#wBack"), step = 1, TOTAL = 3;
+  function group(name) { return $('[data-group="' + name + '"]', wForm); }
+  function picked(name) { return $$('.chip[aria-pressed="true"]', group(name)).map(function (c) { return c.getAttribute("data-value"); }); }
+  function pick(name, value, on) {
+    var g = group(name), multi = g.hasAttribute("data-multi");
+    $$(".chip", g).forEach(function (c) {
+      if (c.getAttribute("data-value") === value) c.setAttribute("aria-pressed", String(on !== undefined ? on : c.getAttribute("aria-pressed") !== "true"));
+      else if (!multi) c.setAttribute("aria-pressed", "false");
+    });
+  }
+  $$("[data-group] .chip", wForm).forEach(function (c) {
+    c.addEventListener("click", function () { pick(c.closest("[data-group]").getAttribute("data-group"), c.getAttribute("data-value")); wErr.textContent = ""; });
+  });
 
   function show(n) {
     step = n;
@@ -285,20 +335,20 @@
     $("#wBar").style.width = (n / TOTAL * 100) + "%";
     $("#wCount").textContent = "Step " + n + " of " + TOTAL;
     wBack.hidden = n === 1;
-    wNext.textContent = n === TOTAL ? "Get My Free Review" : "Continue";
+    wNext.textContent = n === TOTAL ? "Submit Request" : "Continue";
     wErr.textContent = "";
   }
   function validate(n) {
-    if (n === 1 && !checked("need").length) return "Pick at least one.";
-    if (n === 2 && !checked("area").length) return "Pick where the building is.";
-    if (n === 3 && !checked("size").length) return "Pick the building size.";
-    if (n === 4) {
+    if (n === 1 && !picked("need").length) return "Select at least one service.";
+    if (n === 1 && !picked("area").length) return "Select a location.";
+    if (n === 2 && !picked("size").length) return "Select the number of units.";
+    if (n === 3) {
       var name = $("#wName"), phone = $("#wPhone"), email = $("#wEmail"), bad = null;
-      [name, phone, email].forEach(function (i) { i.setAttribute("aria-invalid", "false"); });
-      if (!name.value.trim()) bad = bad || [name, "Add your name."];
-      if (phone.value.replace(/\D/g, "").length < 10) bad = bad || [phone, "Add a phone number we can call."];
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad = bad || [email, "Add a valid email."];
-      if (bad) { bad[0].setAttribute("aria-invalid", "true"); bad[0].focus(); return bad[1]; }
+      ["wName", "wPhone", "wEmail"].forEach(function (id) { fieldError(id, false); });
+      if (!name.value.trim()) bad = bad || ["wName", "Enter your full name."];
+      if (phone.value.replace(/\D/g, "").length < 10) bad = bad || ["wPhone", "Enter a phone number we can call."];
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad = bad || ["wEmail", "Enter a valid email address."];
+      if (bad) { fieldError(bad[0], true); $("#" + bad[0]).focus(); return bad[1]; }
     }
     return "";
   }
@@ -306,30 +356,23 @@
     var err = validate(step);
     if (err) { wErr.textContent = err; return; }
     track("form_step", { step: step });
-    if (step < TOTAL) { show(step + 1); var first = $(".wstep.is-on input", wForm); if (first && window.innerWidth > 720) first.focus(); return; }
-    if (wForm.company_site.value) return; // honeypot
+    if (step < TOTAL) { show(step + 1); return; }
+    if (wForm.company_site.value) return;
     wNext.disabled = true;
     postLead({
-      type: "building_review",
-      needs: checked("need"), area: checked("area")[0], address: $("#wAddr").value.trim(),
-      size: checked("size")[0], traits: checked("trait"),
-      name: $("#wName").value.trim(), phone: $("#wPhone").value.trim(), email: $("#wEmail").value.trim(),
-      note: $("#wNote").value.trim(), check: lastCheck
+      type: "building_review", needs: picked("need"), area: picked("area")[0], size: picked("size")[0], traits: picked("trait"),
+      address: $("#wAddr").value.trim(), name: $("#wName").value.trim(), phone: $("#wPhone").value.trim(),
+      email: $("#wEmail").value.trim(), note: $("#wNote").value.trim(), check: lastCheck
     }).then(function () {
-      wForm.style.display = "none";
-      $(".wizard__head").style.display = "none";
-      $("#wBar").style.width = "100%";
-      $("#wDone").classList.add("is-on");
-    }).catch(function () {
-      wErr.textContent = "Something went wrong sending this. Please call us instead.";
-      wNext.disabled = false;
-    });
+      wForm.style.display = "none"; $(".wizard__head").style.display = "none";
+      $("#wBar").style.width = "100%"; $("#wDone").classList.add("is-on");
+      snackbar("Request received. A partner will call within one business day.");
+    }).catch(function () { wErr.textContent = "Your request could not be sent. Please call us instead."; wNext.disabled = false; });
   });
   wBack.addEventListener("click", function () { if (step > 1) show(step - 1); });
   wForm.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); wNext.click(); } });
 
-  // Prefill from plan buttons and the Jersey City link
   var PLAN_NEED = { project: "violations", compliance: "registrations", full: "full" };
-  $$("[data-plan]").forEach(function (a) { a.addEventListener("click", function () { checkBox("need", PLAN_NEED[a.getAttribute("data-plan")]); }); });
-  $$('[data-prefill="jc"]').forEach(function (a) { a.addEventListener("click", function () { checkBox("area", "Jersey City"); checkBox("need", "violations"); }); });
+  $$("[data-plan]").forEach(function (a) { a.addEventListener("click", function () { pick("need", PLAN_NEED[a.getAttribute("data-plan")], true); }); });
+  $$('[data-prefill="jc"]').forEach(function (a) { a.addEventListener("click", function () { pick("area", "Jersey City", true); pick("need", "violations", true); }); });
 })();

@@ -3,533 +3,518 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Borough Property Management | Repairs, Violations, Registrations and Management in Brooklyn, the UWS and Jersey City</title>
-<meta name="description" content="Repairs, violation clearing, registrations, permits and full property management for small and mid size buildings in South Brooklyn, Downtown Brooklyn, the Upper West Side and Jersey City. Check your building's open violations free.">
-<meta name="theme-color" content="#0f1b2a">
+<title>Martingale Property Management | Brooklyn, Upper West Side and Jersey City</title>
+<meta name="description" content="Property management and building compliance for residential and mixed use buildings in Brooklyn, the Upper West Side and Jersey City. Repairs, registrations, violation clearing, permits and full management.">
+<meta name="theme-color" content="#35675a">
 <link rel="canonical" href="https://borough-property-management.onrender.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Every Repair, Filing and Violation, Handled | Borough Property Management">
-<meta property="og:description" content="Owner operated building management for Brooklyn, the Upper West Side and Jersey City. Check your building's open violations in 10 seconds.">
+<meta property="og:site_name" content="Martingale Property Management">
+<meta property="og:title" content="Martingale Property Management">
+<meta property="og:description" content="Repairs, registrations, violation clearing, permits and full management for buildings in Brooklyn, the Upper West Side and Jersey City.">
 <meta property="og:url" content="https://borough-property-management.onrender.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&display=swap">
-<link rel="stylesheet" href="/assets/home.css?v=cbc1e4ecaf">
 <link rel="preconnect" href="https://data.cityofnewyork.us">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=apartment,arrow_forward,assignment,calendar_month,call,check,check_circle,close,construction,description,domain,emergency,error,expand_more,gavel,handyman,home_work,info,insights,key,location_on,lock,mail,menu,payments,policy,receipt_long,schedule,search,shield,support_agent,swap_horiz,task_alt,trending_down,verified,warning&display=block">
+<link rel="stylesheet" href="/assets/home.css?v=55937942e4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  "name": "Borough Property Management",
-  "description": "Repairs, violation clearing, registrations, permits and full property management for small and mid size buildings.",
+  "name": "Martingale Property Management",
+  "description": "Property management and building compliance for residential and mixed use buildings.",
   "url": "https://borough-property-management.onrender.com/",
   "telephone": "+1-718-555-0142",
-  "address": { "@type": "PostalAddress", "streetAddress": "000 Example Street", "addressLocality": "Brooklyn", "addressRegion": "NY", "postalCode": "11201", "addressCountry": "US" },
   "areaServed": ["South Brooklyn", "Downtown Brooklyn", "Upper West Side", "Jersey City"],
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" }]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to Content</a>
 
-<!-- Residents get their own bar so the sales navigation stays clean -->
-<div class="topbar" role="region" aria-label="Resident links">
+<div class="resbar" role="region" aria-label="Resident links">
   <div class="wrap">
-    <div class="topbar__left"><span class="topbar__dot" aria-hidden="true"></span> Resident emergency, 24/7: <a href="tel:+17185550199"><strong class="ph">(718) 555 0199</strong></a></div>
-    <div class="topbar__right">
+    <div class="resbar__l"><span class="ic ic--fill" aria-hidden="true">emergency</span><span class="resbar__label">Resident Emergencies, Any Hour:</span> <a href="tel:+17185550199"><b class="ph">(718) 555 0199</b></a></div>
+    <div class="resbar__r">
       <a href="#residents" class="ph">Pay Rent</a>
       <a href="#residents" class="ph">Request a Repair</a>
-      <a href="#residents" class="ph">Owner Login</a>
+      <a href="#residents" class="ph">Owner Portal</a>
     </div>
   </div>
 </div>
 
-<header class="header" id="top">
+<header class="appbar" id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Borough Property Management, home">
-      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#143038"/><text x="11" y="29.5" font-family="Newsreader, Georgia, serif" font-size="29" font-weight="500" fill="#fff">b</text></svg>
-      <span class="brand__name">Borough<small>Property Management</small></span>
+    <a class="brand" href="#top" aria-label="Martingale Property Management, home">
+      <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#35675a"/><rect x="8" y="19" width="4.5" height="7" rx="1.2" fill="#c6ebdc"/><rect x="14.75" y="14" width="4.5" height="12" rx="1.2" fill="#e8f6f0"/><rect x="21.5" y="8" width="4.5" height="18" rx="1.2" fill="#ffffff"/></svg>
+      <span class="brand__text"><span class="brand__name">Martingale</span><span class="brand__sub">Property Management</span></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#check">Violation Check</a>
-      <a href="#areas">Where We Work</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
+      <a class="sl" href="#services">Services</a>
+      <a class="sl" href="#lookup">Building Lookup</a>
+      <a class="sl" href="#coverage">Coverage</a>
+      <a class="sl" href="#pricing">Pricing</a>
+      <a class="sl" href="#company">Company</a>
+      <a class="sl" href="#faq">Questions</a>
     </nav>
-    <div class="header__cta">
-      <a class="header__phone" href="tel:+17185550142"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="ph">(718) 555 0142</span></a>
-      <a class="btn btn--primary btn--sm" href="#proposal" data-track="cta_header">Get a Free Review</a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="appbar__actions">
+      <a class="btn btn--text appbar__phone sl" href="tel:+17185550142" aria-label="Call (718) 555 0142"><span class="ic" aria-hidden="true">call</span><span class="nw ph">(718) 555 0142</span></a>
+      <a class="btn btn--filled appbar__cta sl" href="#proposal" data-track="cta_appbar">Request a Proposal</a>
+      <button class="icon-btn menu-btn sl" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="ic" aria-hidden="true">menu</span></button>
     </div>
   </div>
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer__bg" data-close></div>
-  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <button class="drawer__close" type="button" aria-label="Close menu" data-close>&times;</button>
-    <a href="#services" data-close>Services</a>
-    <a href="#check" data-close>Violation Check</a>
-    <a href="#areas" data-close>Where We Work</a>
-    <a href="#pricing" data-close>Pricing</a>
-    <a href="#about" data-close>About</a>
-    <a href="#faq" data-close>FAQ</a>
-    <a href="#residents" data-close>Residents</a>
-    <a class="btn btn--primary" href="#proposal" data-close>Get a Free Building Review</a>
-    <a class="btn btn--ghost" href="tel:+17185550142">Call <span class="ph">(718) 555 0142</span></a>
-  </div>
+  <div class="drawer__scrim" data-close></div>
+  <nav class="drawer__sheet" aria-label="Menu">
+    <div class="drawer__head"><span class="title">Menu</span><button class="icon-btn sl" type="button" aria-label="Close menu" data-close><span class="ic" aria-hidden="true">close</span></button></div>
+    <a class="drawer__item sl" href="#services" data-close><span class="ic" aria-hidden="true">handyman</span>Services</a>
+    <a class="drawer__item sl" href="#lookup" data-close><span class="ic" aria-hidden="true">search</span>Building Lookup</a>
+    <a class="drawer__item sl" href="#coverage" data-close><span class="ic" aria-hidden="true">location_on</span>Coverage</a>
+    <a class="drawer__item sl" href="#pricing" data-close><span class="ic" aria-hidden="true">payments</span>Pricing</a>
+    <a class="drawer__item sl" href="#company" data-close><span class="ic" aria-hidden="true">domain</span>Company</a>
+    <a class="drawer__item sl" href="#faq" data-close><span class="ic" aria-hidden="true">support_agent</span>Questions</a>
+    <a class="drawer__item sl" href="#residents" data-close><span class="ic" aria-hidden="true">home_work</span>Residents</a>
+    <a class="btn btn--filled btn--lg sl" href="#proposal" data-close>Request a Proposal</a>
+    <a class="btn btn--outlined btn--lg sl" href="tel:+17185550142"><span class="ic" aria-hidden="true">call</span><span class="ph">(718) 555 0142</span></a>
+  </nav>
 </div>
 
 <main id="main">
 
-<!-- HERO -->
+<!-- Hero -->
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="hero__badge"><b>Free</b><span>See your building's open violations in 10 seconds</span></div>
-      <h1 class="display">Every Repair, Filing and Violation, <em>Handled.</em></h1>
-      <p class="lead">Repairs, registrations, violation clearing and permits for small and mid size buildings in Brooklyn, the Upper West Side and Jersey City. Hire us for one job or the whole building. Either way, the owners pick up the phone.</p>
+      <span class="overline">Residential and Mixed Use Buildings</span>
+      <h1 class="display">Property Management and Building Compliance for Brooklyn, Manhattan and Jersey City</h1>
+      <p class="lead">Repairs, registrations, violations and permits for buildings of 3 to 100 units, handled by the partners who run the firm. Engage us for a single matter or for full management.</p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="#proposal" data-track="cta_hero_review">Get a Free Building Review
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost" href="#check" data-track="cta_hero_check">Check My Building's Violations</a>
+        <a class="btn btn--filled btn--lg btn--icon-r sl" href="#proposal" data-track="cta_hero">Request a Proposal<span class="ic" aria-hidden="true">arrow_forward</span></a>
+        <a class="btn btn--outlined btn--lg btn--icon-l sl" href="#lookup" data-track="cta_hero_lookup"><span class="ic" aria-hidden="true">search</span>Look Up a Building</a>
       </div>
       <ul class="hero__assure">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Calls returned the same business day</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No markup on vendor invoices</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Leave on 30 days' notice</li>
+        <li><span class="ic" aria-hidden="true">check_circle</span><span class="ph">Partner Led</span></li>
+        <li><span class="ic" aria-hidden="true">check_circle</span><span class="ph">No Vendor Markups</span></li>
+        <li><span class="ic" aria-hidden="true">check_circle</span><span class="ph">30 Day Termination Right</span></li>
       </ul>
     </div>
 
-    <!-- Product visual: what an owner sees every month -->
-    <div class="report" aria-label="Example of a monthly owner report">
-      <div class="report__card">
-        <div class="report__top">
-          <div><h3>Building Report</h3><p>Sample 16 unit walk up, Bay Ridge · November</p></div>
-          <span class="pill pill--green"><i></i>On Track</span>
-        </div>
-        <div class="report__kpis">
-          <div class="kpi"><div class="kpi__label">Open violations</div><div class="kpi__value">3</div><div class="kpi__delta">down from 41</div></div>
-          <div class="kpi"><div class="kpi__label">Rent collected</div><div class="kpi__value">98.6%</div><div class="kpi__delta">+4.1 pts</div></div>
-          <div class="kpi"><div class="kpi__label">Avg repair</div><div class="kpi__value">1.8 d</div><div class="kpi__delta">was 9 days</div></div>
-        </div>
-        <div class="report__chart">
-          <div class="report__chart-head"><span>Open violations, last 8 months</span><span>HPD + DOB</span></div>
-          <div class="bars" aria-hidden="true"><span style="height:96%"></span><span style="height:88%"></span><span style="height:70%"></span><span style="height:52%"></span><span style="height:34%"></span><span style="height:20%"></span><span class="on" style="height:12%"></span><span class="hi" style="height:8%"></span></div>
-        </div>
-        <div class="report__list">
-          <div class="report__row"><span>HPD Property Registration</span><span class="pill pill--green"><i></i>Renewed</span></div>
-          <div class="report__row"><span>Gas Piping Inspection (LL152)</span><span class="pill pill--green"><i></i>Filed</span></div>
-          <div class="report__row"><span>DOB / ECB Hearing</span><span class="pill pill--green"><i></i>Dismissed</span></div>
-          <div class="report__row"><span>Annual Boiler Inspection</span><span class="pill pill--amber"><i></i>Booked Dec 9</span></div>
-        </div>
+    <figure class="report" aria-label="Illustrative monthly owner report" style="margin:0">
+      <div class="report__head">
+        <div><div class="title">Monthly Owner Report</div><p>16 Units, Bay Ridge</p></div>
+        <button type="button" class="badge badge--tertiary" data-tip="illustrative">Illustrative</button>
       </div>
-      <div class="report__msg"><b>Your building manager <small>2:14 PM</small></b>Class C heat violation corrected and certified with HPD. Photos and proof are in your portal.</div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi__label">Violations</div><div class="kpi__value">3</div><div class="kpi__delta"><span class="ic" aria-hidden="true">trending_down</span>From 41</div></div>
+        <div class="kpi"><div class="kpi__label">Rent</div><div class="kpi__value">98.6%</div><div class="kpi__delta">Collected</div></div>
+        <div class="kpi"><div class="kpi__label">Repairs</div><div class="kpi__value">1.8 Days</div><div class="kpi__delta">Average Time</div></div>
+      </div>
+      <div class="report__rows">
+        <div class="report__row"><span class="ic" aria-hidden="true">assignment</span><span class="t">Property Registration</span><span class="badge badge--ok">Renewed</span></div>
+        <div class="report__row"><span class="ic" aria-hidden="true">policy</span><span class="t">Gas Piping Inspection</span><span class="badge badge--ok">Filed</span></div>
+        <div class="report__row"><span class="ic" aria-hidden="true">gavel</span><span class="t">Violation Hearing</span><span class="badge badge--ok">Dismissed</span></div>
+        <div class="report__row"><span class="ic" aria-hidden="true">calendar_month</span><span class="t">Annual Boiler Inspection</span><span class="badge badge--warn">Scheduled</span></div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap hero__under">
+    <div class="commit" aria-label="Commitments">
+      <div class="commit__item"><span class="icon-box"><span class="ic" aria-hidden="true">schedule</span></span><div><b class="ph">Same Day Replies</b><span class="s">To every owner call and email</span></div></div>
+      <div class="commit__item"><span class="icon-box"><span class="ic" aria-hidden="true">receipt_long</span></span><div><b class="ph">Invoices at Cost</b><span class="s">Original vendor bill attached</span></div></div>
+      <div class="commit__item"><span class="icon-box"><span class="ic" aria-hidden="true">swap_horiz</span></span><div><b class="ph">30 Day Takeover</b><span class="s">From signed agreement</span></div></div>
+      <div class="commit__item"><span class="icon-box"><span class="ic" aria-hidden="true">support_agent</span></span><div><b class="ph">Around the Clock</b><span class="s">Resident emergency line</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- PROOF -->
-<section class="proof" aria-label="Our commitments">
-  <div class="wrap">
-    <div class="proof__item"><div class="proof__num ph">Same day</div><div class="proof__label">Replies to owner calls</div></div>
-    <div class="proof__item"><div class="proof__num ph">At cost</div><div class="proof__label">Every vendor invoice</div></div>
-    <div class="proof__item"><div class="proof__num ph">30 days</div><div class="proof__label">To take over a building</div></div>
-    <div class="proof__item"><div class="proof__num ph">24/7</div><div class="proof__label">Resident emergency line</div></div>
-  </div>
-</section>
-
-<!-- SERVICES -->
+<!-- Services -->
 <section class="section" id="services">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">What We Do</p>
-      <h2 class="h2">Hire Us for One Job, or Hand Us the Whole Building.</h2>
-      <p class="lead">Most owners start with a problem: a stack of violations, a registration that lapsed, a repair nobody shows up for. We fix that first. Many stay for full management.</p>
+      <span class="overline">Services</span>
+      <h2 class="headline">One Matter or the Entire Building</h2>
+      <p class="lead">Many owners come to us with one problem: open violations, a lapsed registration, a repair that keeps returning. We resolve it on a fixed quote. Owners who want the full picture move to management.</p>
     </div>
     <div class="grid-3">
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></div>
-        <h3 class="h3">Repairs and Maintenance</h3>
-        <p>Licensed, insured trades on call, with photos before and after every job.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>24/7 emergency response for residents</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Boilers, heat, plumbing, roofs, facades</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unit turnovers and preventive plans</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">handyman</span></span><h3 class="title">Repairs and Maintenance</h3></div>
+        <p>Licensed and insured trades, with photographs before and after every job.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Emergency response at any hour</li>
+          <li><span class="ic" aria-hidden="true">check</span>Heat, plumbing, roofs, facades</li>
+          <li><span class="ic" aria-hidden="true">check</span>Turnovers and preventive care</li>
         </ul>
       </article>
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-        <h3 class="h3">Violation Clearing</h3>
-        <p>We pull every open record, fix the condition, file the proof and close it out.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>HPD, DOB, ECB / OATH, FDNY, DEP, Sanitation</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Certifications of correction and dismissal requests</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Jersey City code enforcement and state inspections</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">gavel</span></span><h3 class="title">Violation Clearing</h3></div>
+        <p>Every open record pulled, cured, <button type="button" class="term" data-tip="certify">certified</button> and closed with the issuing agency.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span><span><button type="button" class="term" data-tip="hpd">HPD</button>, <button type="button" class="term" data-tip="dob">DOB</button>, <button type="button" class="term" data-tip="ecb">ECB</button> and FDNY records</span></li>
+          <li><span class="ic" aria-hidden="true">check</span>Certifications and dismissals</li>
+          <li><span class="ic" aria-hidden="true">check</span>Jersey City code enforcement</li>
         </ul>
       </article>
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
-        <h3 class="h3">Registrations and Filings</h3>
-        <p>Every annual filing tracked by building, filed early, with the receipt in your portal.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>HPD registration, DHCR rent registration</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>LL84, LL97, LL152, bed bug, boiler filings</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>NJ landlord registration, lead safe certificates</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">assignment</span></span><h3 class="title">Registrations and Filings</h3></div>
+        <p>Annual filings tracked for each building, filed early, with receipts in your portal.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span><span><button type="button" class="term" data-tip="hpd">HPD</button> and <button type="button" class="term" data-tip="dhcr">DHCR</button> registrations</span></li>
+          <li><span class="ic" aria-hidden="true">check</span><span>Local Laws <button type="button" class="term" data-tip="ll84">84</button>, <button type="button" class="term" data-tip="ll97">97</button> and <button type="button" class="term" data-tip="ll152">152</button></span></li>
+          <li><span class="ic" aria-hidden="true">check</span>New Jersey landlord filings</li>
         </ul>
       </article>
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></div>
-        <h3 class="h3">Permits and Renovations</h3>
-        <p>From plans to sign off, with licensed architects and engineers we work with every week.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>DOB NOW filings, work permits, sign offs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Certificates of occupancy, sidewalk and shed permits</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gut renovations and unit upgrades, managed</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">construction</span></span><h3 class="title">Permits and Renovations</h3></div>
+        <p>From plans to sign off, coordinated with licensed architects and engineers.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span><span><button type="button" class="term" data-tip="dobnow">DOB NOW</button> filings and permits</span></li>
+          <li><span class="ic" aria-hidden="true">check</span>Legalizing prior work</li>
+          <li><span class="ic" aria-hidden="true">check</span>Renovations managed to budget</li>
         </ul>
       </article>
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-        <h3 class="h3">Full Management</h3>
-        <p>Rent, books, residents, staff and vendors, run like it is our own building.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rent collection and arrears follow up</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Monthly owner report by the 10th</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Budgets, tax packets, lender requests</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">apartment</span></span><h3 class="title">Full Management</h3></div>
+        <p>Rent, accounting, residents, staff and vendors under one accountable partner.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Rent collection and arrears</li>
+          <li><span class="ic" aria-hidden="true">check</span>Owner report by the 10th</li>
+          <li><span class="ic" aria-hidden="true">check</span>Budgets and lender requests</li>
         </ul>
       </article>
-      <article class="card rv">
-        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2 19 4m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
-        <h3 class="h3">Leasing and Rent Rules</h3>
-        <p>Units filled at the right rent, with rent stabilized and rent controlled leases done by the book.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Listings, showings, screening, lease signing</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Stabilized renewals and riders</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Jersey City rent control filings</li>
+      <article class="card svc">
+        <div class="svc__top"><span class="icon-box"><span class="ic" aria-hidden="true">key</span></span><h3 class="title">Leasing and Rent Rules</h3></div>
+        <p>Units leased at the right rent, with regulated leases prepared correctly.</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Marketing, screening, signing</li>
+          <li><span class="ic" aria-hidden="true">check</span><span><button type="button" class="term" data-tip="stabilized">Stabilized</button> renewals and riders</span></li>
+          <li><span class="ic" aria-hidden="true">check</span><span>Jersey City <button type="button" class="term" data-tip="rentcontrol">rent control</button></span></li>
         </ul>
       </article>
     </div>
   </div>
 </section>
 
-<!-- BUILDING CHECK (live NYC Open Data) -->
-<section class="section section--dark" id="check">
-  <div class="wrap check">
+<!-- Building lookup -->
+<section class="section section--low" id="lookup">
+  <div class="wrap lookup">
     <div>
-      <p class="eyebrow">Free Violation Check</p>
-      <h2 class="h2">What Does the City Have on Your Building?</h2>
-      <p class="lead">Type a New York City address. We pull open HPD, DOB and ECB records straight from the city's public data, live, before you give us anything.</p>
-      <ul class="check__points">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Class C means 24 hours.</b> Immediately hazardous HPD violations carry the shortest correction window and the steepest daily penalties.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg><span><b>Open records follow the building.</b> They show up in refinancing, insurance and sale due diligence.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><b>Fixed is not closed.</b> Most violations stay open until someone files proof. That paperwork is our job.</span></li>
+      <span class="overline">Building Lookup</span>
+      <h2 class="headline">Look Up Any New York City Building</h2>
+      <p class="lead">Enter an address to see open violations on record with the City of New York, read live from public data. No sign up required.</p>
+      <ul class="points">
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">warning</span></span><div><b>Class C Means 24 Hours</b><span class="d">Immediately hazardous conditions must be corrected within 24 hours, and penalties can accrue daily.</span></div></li>
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">description</span></span><div><b>Repaired Is Not Closed</b><span class="d">Most violations stay open until a certification of correction is filed. The paperwork is where many owners fall behind.</span></div></li>
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">insights</span></span><div><b>Lenders See These Records</b><span class="d">Lenders, insurers and buyers review the same records you see here.</span></div></li>
       </ul>
     </div>
 
     <div class="tool" id="tool">
+      <div class="progress" id="lookupProgress" aria-hidden="true"></div>
       <div class="tool__head">
-        <h3>Building Violation Check</h3>
-        <p>NYC addresses. Own in Jersey City? <a href="#proposal" class="link-arrow" data-prefill="jc">Send us the address</a></p>
+        <h3 class="title">Open Violations by Address</h3>
+        <p>New York City only. For Jersey City, <a href="#proposal" data-prefill="jc">send us the address</a>.</p>
       </div>
-      <form id="checkForm" novalidate>
-        <div class="field">
-          <label for="hn">Number</label>
-          <input class="input" id="hn" name="hn" inputmode="numeric" autocomplete="off" placeholder="412" required>
-        </div>
-        <div class="field">
-          <label for="st">Street</label>
-          <input class="input" id="st" name="st" autocomplete="off" placeholder="Ovington Avenue" required>
-        </div>
-        <div class="field full">
-          <label for="boro">Borough</label>
-          <select class="select" id="boro" name="boro">
+      <form id="lookupForm" novalidate>
+        <div class="tf"><input id="hn" name="hn" inputmode="numeric" autocomplete="off" placeholder=" " required><label for="hn">Number</label></div>
+        <div class="tf"><input id="st" name="st" autocomplete="off" placeholder=" " required><label for="st">Street</label></div>
+        <div class="tf tf--static full">
+          <select id="boro" name="boro">
             <option value="3">Brooklyn</option>
             <option value="1">Manhattan</option>
             <option value="4">Queens</option>
             <option value="2">Bronx</option>
             <option value="5">Staten Island</option>
           </select>
+          <label for="boro">Borough</label>
+          <span class="ic tf__arrow" aria-hidden="true">expand_more</span>
         </div>
-        <button class="btn btn--primary btn--block full" type="submit" data-track="check_submit">Check Violations</button>
+        <button class="btn btn--filled btn--lg btn--block full sl" type="submit" data-track="lookup_submit"><span class="ic" aria-hidden="true">search</span>Look Up</button>
       </form>
-      <div class="tool__status" id="checkStatus" role="status" aria-live="polite"></div>
-      <div class="tool__result" id="checkResult" aria-live="polite">
-        <div class="tool__addr"><strong id="rAddr"></strong><span id="rProfile"></span></div>
-        <div class="classes">
-          <div class="cls cls--a"><div class="cls__n" id="rA">0</div><div class="cls__t">HPD Class A</div><div class="cls__d">Non hazardous, 90 days</div></div>
-          <div class="cls cls--b"><div class="cls__n" id="rB">0</div><div class="cls__t">HPD Class B</div><div class="cls__d">Hazardous, 30 days</div></div>
-          <div class="cls cls--c"><div class="cls__n" id="rC">0</div><div class="cls__t">HPD Class C</div><div class="cls__d">Immediately hazardous</div></div>
+      <div class="tool__msg" id="lookupMsg" role="status" aria-live="polite"></div>
+      <div class="tool__result" id="lookupResult" aria-live="polite">
+        <div class="tool__addr"><b id="rAddr"></b><span id="rProfile"></span></div>
+        <div class="counts">
+          <div class="count"><div class="count__n" id="rA">0</div><div class="count__l">Class A <button type="button" class="info" data-tip="classA" aria-label="About Class A"><span class="ic" aria-hidden="true">info</span></button></div><div class="count__s">Non hazardous</div></div>
+          <div class="count count--b"><div class="count__n" id="rB">0</div><div class="count__l">Class B <button type="button" class="info" data-tip="classB" aria-label="About Class B"><span class="ic" aria-hidden="true">info</span></button></div><div class="count__s">Hazardous</div></div>
+          <div class="count count--c"><div class="count__n" id="rC">0</div><div class="count__l">Class C <button type="button" class="info" data-tip="classC" aria-label="About Class C"><span class="ic" aria-hidden="true">info</span></button></div><div class="count__s">Most urgent</div></div>
         </div>
-        <div class="classes" style="grid-template-columns:1fr 1fr;margin-top:10px">
-          <div class="cls"><div class="cls__n" id="rDob">0</div><div class="cls__t">DOB active</div><div class="cls__d">Building code violations</div></div>
-          <div class="cls"><div class="cls__n" id="rEcb">0</div><div class="cls__t">ECB / OATH active</div><div class="cls__d" id="rEcbDue">Penalties owed: $0</div></div>
+        <div class="counts counts--2">
+          <div class="count"><div class="count__n" id="rDob">0</div><div class="count__l">DOB Active <button type="button" class="info" data-tip="dob" aria-label="About DOB violations"><span class="ic" aria-hidden="true">info</span></button></div><div class="count__s">Building code</div></div>
+          <div class="count"><div class="count__n" id="rEcb">0</div><div class="count__l">ECB Active <button type="button" class="info" data-tip="ecb" aria-label="About ECB violations"><span class="ic" aria-hidden="true">info</span></button></div><div class="count__s" id="rEcbDue">Penalties owed: $0</div></div>
         </div>
-        <p class="tool__verdict" id="rVerdict"></p>
-        <ul class="tool__recent" id="rRecent"></ul>
-        <form class="tool__cta" id="planForm" novalidate>
-          <label class="sr-only" for="planEmail">Email for your fix plan</label>
-          <input class="input" id="planEmail" type="email" autocomplete="email" placeholder="Email me a free fix plan" required>
-          <button class="btn btn--primary" type="submit" data-track="check_plan">Send My Plan</button>
+        <p class="verdict" id="rVerdict"></p>
+        <ul class="recent" id="rRecent"></ul>
+        <form class="plan-row" id="planForm" novalidate>
+          <div class="tf"><input id="planEmail" type="email" autocomplete="email" placeholder=" " required><label for="planEmail">Email Address</label></div>
+          <button class="btn btn--tonal sl" type="submit" data-track="lookup_plan">Send the Plan</button>
         </form>
-        <p class="tool__note">Source: NYC Open Data (HPD Housing Maintenance Code Violations, DOB Violations, DOB ECB Violations), read live. Records can lag the city's own systems by a few days.</p>
+        <p class="note"><span class="ic" aria-hidden="true">info</span><span>Source: NYC Open Data (HPD, DOB and ECB violation records), read live. Records can lag agency systems. This lookup is informational, is not legal advice, and is not affiliated with the City of New York.</span></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WHY OWNERS SWITCH -->
-<section class="section section--white">
-  <div class="wrap pain">
-    <div>
-      <p class="eyebrow">Why Owners Switch</p>
-      <div class="pain__stat">57%</div>
-      <h2 class="h2" style="margin-top:14px">of owners who fire a manager say it was communication.</h2>
-      <p class="pain__src">Buildium 2026 Rental Owners Survey. Service quality (54%) and transparency (34%) came next.</p>
-    </div>
-    <div class="pain__list">
-      <div class="vs rv"><div><small>Typical manager</small><p>You chase them for an update. Voicemail, then a reply in three days.</p></div><div><small>How we work</small><p>You hear from us the same business day, from someone who knows your building.</p></div></div>
-      <div class="vs rv"><div><small>Typical manager</small><p>A violation notice shows up in the mail and sits until the fine does.</p></div><div><small>How we work</small><p>We check city records weekly and fix, file and close before it costs you.</p></div></div>
-      <div class="vs rv"><div><small>Typical manager</small><p>Vendor bills marked up 10 to 20%, buried in a statement.</p></div><div><small>How we work</small><p>The vendor's own invoice, attached, at cost. Our fee is our only income.</p></div></div>
-      <div class="vs rv"><div><small>Typical manager</small><p>A one year contract and a termination fee.</p></div><div><small>How we work</small><p>Leave on 30 days' notice. We hand over every file, key and login.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- AREAS -->
-<span id="markets" class="anchor"></span>
-<section class="section" id="areas">
+<!-- Why owners change managers -->
+<section class="section">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Where We Work</p>
-      <h2 class="h2">Close Enough to Be There Within the Hour.</h2>
-      <p class="lead">We live in South Brooklyn and on the Upper West Side, and we keep our buildings near home. Walk ups, brownstones, mixed use and elevator buildings, from 3 to about 100 units.</p>
+      <span class="overline">Why Owners Change Managers</span>
+      <h2 class="headline">The Reasons Are Rarely About Price</h2>
+      <p class="lead">In a 2026 survey of rental owners who replaced a manager, the top reasons were communication, service and transparency. <button type="button" class="info" data-tip="survey" aria-label="About the survey"><span class="ic" aria-hidden="true">info</span></button></p>
     </div>
-    <div class="areas">
-      <article class="area rv">
-        <div class="area__top"><span class="area__tag">Home Base</span><h3 class="h3">South Brooklyn</h3></div>
-        <p>Rent stabilized walk ups, mixed use storefronts and two to six family homes.</p>
-        <ul class="area__hoods"><li>Bay Ridge</li><li>Dyker Heights</li><li>Bensonhurst</li><li>Bath Beach</li><li>Gravesend</li><li>Sheepshead Bay</li><li>Brighton Beach</li><li>Midwood</li><li>Marine Park</li><li>Sunset Park</li><li>Borough Park</li><li>Kensington</li></ul>
-      </article>
-      <article class="area rv">
-        <div class="area__top"><span class="area__tag">Core</span><h3 class="h3">Downtown Brooklyn</h3></div>
-        <p>Brownstones, prewar walk ups and small elevator buildings, many landmarked.</p>
-        <ul class="area__hoods"><li>Downtown Brooklyn</li><li>Brooklyn Heights</li><li>DUMBO</li><li>Boerum Hill</li><li>Cobble Hill</li><li>Carroll Gardens</li><li>Fort Greene</li><li>Clinton Hill</li><li>Park Slope</li><li>Gowanus</li><li>Red Hook</li><li>Prospect Heights</li></ul>
-      </article>
-      <article class="area rv">
-        <div class="area__top"><span class="area__tag">Home Base</span><h3 class="h3">Upper West Side</h3></div>
-        <p>Prewar buildings, brownstone rentals and small co-ops and condos that need a hands on manager.</p>
-        <ul class="area__hoods"><li>Lincoln Square</li><li>Upper West Side</li><li>Manhattan Valley</li><li>Morningside Heights</li><li>Hamilton Heights</li><li>Hell's Kitchen</li></ul>
-      </article>
-      <article class="area rv">
-        <div class="area__top"><span class="area__tag">New Jersey</span><h3 class="h3">Jersey City</h3></div>
-        <p>Rent control filings, state inspections and lead safe certificates, handled with New York speed.</p>
-        <ul class="area__hoods"><li>Downtown</li><li>Paulus Hook</li><li>Hamilton Park</li><li>Van Vorst Park</li><li>Harsimus Cove</li><li>The Heights</li><li>Journal Square</li><li>Bergen Lafayette</li><li>Hoboken</li></ul>
-      </article>
+    <div class="stats">
+      <div class="stat"><div class="stat__n">57%</div><div class="stat__l">Poor Communication</div></div>
+      <div class="stat"><div class="stat__n">54%</div><div class="stat__l">Declining Service</div></div>
+      <div class="stat"><div class="stat__n">34%</div><div class="stat__l">Lack of Transparency</div></div>
     </div>
-    <p class="areas__note muted">Outside these areas? <a href="#proposal" class="link-arrow">Ask anyway</a>. We take on nearby buildings when we can serve them well.</p>
+    <div class="compare" role="table" aria-label="Typical manager compared with Martingale">
+      <div class="compare__head" role="row"><div role="columnheader">Typical Manager</div><div role="columnheader">Martingale</div></div>
+      <div class="compare__row" role="row"><div role="cell"><span class="compare__k">Typical: </span>Replies in days, from whoever is free.</div><div role="cell"><span class="ic" aria-hidden="true">check_circle</span><span>A reply the same business day, from a partner or your building manager.</span></div></div>
+      <div class="compare__row" role="row"><div role="cell"><span class="compare__k">Typical: </span>Violations surface when the penalty arrives.</div><div role="cell"><span class="ic" aria-hidden="true">check_circle</span><span>City records reviewed weekly; issues cured and certified before they escalate.</span></div></div>
+      <div class="compare__row" role="row"><div role="cell"><span class="compare__k">Typical: </span>Vendor invoices marked up inside the statement.</div><div role="cell"><span class="ic" aria-hidden="true">check_circle</span><span>Vendor invoices passed through at cost, with the original attached.</span></div></div>
+      <div class="compare__row" role="row"><div role="cell"><span class="compare__k">Typical: </span>Annual contracts with termination fees.</div><div role="cell"><span class="ic" aria-hidden="true">check_circle</span><span>Thirty days' notice, no fee, and a complete handover of files and keys.</span></div></div>
+    </div>
   </div>
 </section>
 
-<!-- COMPLIANCE CALENDAR -->
-<section class="section section--sand" id="compliance">
+<!-- Coverage -->
+<span id="markets" class="anchor"></span>
+<section class="section section--low" id="coverage">
+  <div class="wrap">
+    <div class="head">
+      <span class="overline">Coverage</span>
+      <h2 class="headline">Neighborhoods We Serve</h2>
+      <p class="lead">The partners live in South Brooklyn and on the Upper West Side, and we keep our portfolio close to home. Walk ups, brownstones, mixed use and elevator buildings of 3 to 100 units.</p>
+    </div>
+    <div class="areas">
+      <article class="card area">
+        <div class="area__top"><h3 class="title">South Brooklyn</h3><span class="badge badge--ok">Home Base</span></div>
+        <p>Rent stabilized walk ups, mixed use storefronts and two to six family homes.</p>
+        <div class="chips"><span class="tag">Bay Ridge</span><span class="tag">Dyker Heights</span><span class="tag">Bensonhurst</span><span class="tag">Bath Beach</span><span class="tag">Gravesend</span><span class="tag">Sheepshead Bay</span><span class="tag">Brighton Beach</span><span class="tag">Midwood</span><span class="tag">Marine Park</span><span class="tag">Sunset Park</span><span class="tag">Borough Park</span><span class="tag">Kensington</span></div>
+      </article>
+      <article class="card area">
+        <div class="area__top"><h3 class="title">Downtown Brooklyn</h3><span class="badge badge--neutral">Core</span></div>
+        <p>Brownstones, prewar walk ups and small elevator buildings, many in historic districts.</p>
+        <div class="chips"><span class="tag">Downtown Brooklyn</span><span class="tag">Brooklyn Heights</span><span class="tag">DUMBO</span><span class="tag">Boerum Hill</span><span class="tag">Cobble Hill</span><span class="tag">Carroll Gardens</span><span class="tag">Red Hook</span><span class="tag">Fort Greene</span><span class="tag">Clinton Hill</span><span class="tag">Park Slope</span><span class="tag">Gowanus</span><span class="tag">Prospect Heights</span></div>
+      </article>
+      <article class="card area">
+        <div class="area__top"><h3 class="title">Upper West Side</h3><span class="badge badge--ok">Home Base</span></div>
+        <p>Prewar rentals, brownstones and small cooperatives that need a hands on manager.</p>
+        <div class="chips"><span class="tag">Lincoln Square</span><span class="tag">Upper West Side</span><span class="tag">Manhattan Valley</span><span class="tag">Morningside Heights</span><span class="tag">Hamilton Heights</span><span class="tag">Hell's Kitchen</span></div>
+      </article>
+      <article class="card area">
+        <div class="area__top"><h3 class="title">Jersey City</h3><span class="badge badge--neutral">New Jersey</span></div>
+        <p>Rent control filings, state inspections and lead safe certifications.</p>
+        <div class="chips"><span class="tag">Downtown</span><span class="tag">Paulus Hook</span><span class="tag">Hamilton Park</span><span class="tag">Van Vorst Park</span><span class="tag">Harsimus Cove</span><span class="tag">The Heights</span><span class="tag">Journal Square</span><span class="tag">Bergen Lafayette</span><span class="tag">Hoboken</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Compliance calendar -->
+<section class="section" id="compliance">
   <div class="wrap cal">
     <div class="cal__side">
-      <p class="eyebrow">Compliance Calendar</p>
-      <h2 class="h2">The Dates We Watch So You Don't Have To.</h2>
-      <p class="lead" style="font-size:1rem">Pick your city and building type. Every item on this list is something we file, inspect or schedule for you.</p>
-      <div class="chips" role="group" aria-label="City" style="margin-top:22px">
-        <button class="chip" type="button" data-city="nyc" aria-pressed="true">New York City</button>
-        <button class="chip" type="button" data-city="jc" aria-pressed="false">Jersey City</button>
+      <span class="overline">Compliance Calendar</span>
+      <h2 class="headline">The Dates We Track for You</h2>
+      <p class="lead">Choose a city and building type. Every item listed is something we file, inspect or schedule on your behalf.</p>
+      <div class="seg" role="group" aria-label="City" style="margin-top:22px">
+        <button class="sl" type="button" data-city="nyc" aria-pressed="true"><span class="ic" aria-hidden="true">check</span>New York City</button>
+        <button class="sl" type="button" data-city="jc" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Jersey City</button>
       </div>
-      <div class="chips" role="group" aria-label="Building type" style="margin-top:10px" id="typeChips">
-        <button class="chip" type="button" data-type="all" aria-pressed="true">All Buildings</button>
-        <button class="chip" type="button" data-type="stab" aria-pressed="false" data-for="nyc">Rent Stabilized</button>
-        <button class="chip" type="button" data-type="large" aria-pressed="false" data-for="nyc">Over 25,000 sq ft</button>
-        <button class="chip" type="button" data-type="rc" aria-pressed="false" data-for="jc" hidden>Rent Controlled</button>
-        <button class="chip" type="button" data-type="pre78" aria-pressed="false" data-for="jc" hidden>Built Before 1978</button>
+      <div class="chips" role="group" aria-label="Building type" style="margin-top:12px" id="typeChips">
+        <button class="chip sl" type="button" data-type="all" aria-pressed="true"><span class="ic" aria-hidden="true">check</span>All Buildings</button>
+        <button class="chip sl" type="button" data-type="stab" data-for="nyc" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Rent Stabilized</button>
+        <button class="chip sl" type="button" data-type="large" data-for="nyc" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Over 25,000 Square Feet</button>
+        <button class="chip sl" type="button" data-type="rc" data-for="jc" aria-pressed="false" hidden><span class="ic" aria-hidden="true">check</span>Rent Controlled</button>
+        <button class="chip sl" type="button" data-type="pre78" data-for="jc" aria-pressed="false" hidden><span class="ic" aria-hidden="true">check</span>Built Before 1978</button>
       </div>
-      <p style="margin-top:18px"><a class="link-arrow" href="/owner-guide/">Read the full Owner Guide</a></p>
-      <p class="muted" style="font-size:.8rem;margin-top:10px"><span class="ph">Dates reflect rules as of late 2026 and are confirmed for each building before we file.</span></p>
+      <p style="margin:18px 0 0"><a href="/owner-guide/">Read the Owner Guide</a></p>
+      <p class="note"><span class="ic" aria-hidden="true">info</span><span>General guidance as of 2026. Requirements depend on a building's size, age, use and regulatory status. We confirm each deadline for your building before filing.</span></p>
     </div>
     <ol class="cal__list" id="calList">
-      <!-- NYC -->
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Jan 1 to 15<small>Every year</small></div><div class="cal__what"><b>Window Guard and Lead Paint Notices</b><span>Annual notices to every unit in buildings with 3+ apartments.</span></div><span class="pill pill--ink">HPD</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all stab"><div class="cal__date">Apr 1 to Jul 31<small>Every year</small></div><div class="cal__what"><b>DHCR Annual Rent Registration</b><span>Every rent stabilized unit, with the April 1 rent roll.</span></div><span class="pill pill--ink">DHCR</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all large"><div class="cal__date">May 1<small>Every year</small></div><div class="cal__what"><b>LL84 Benchmarking and LL97 Emissions Report</b><span>Energy and water data plus the carbon report. Limits tighten in 2030.</span></div><span class="pill pill--ink">DOB</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Sep 1<small>Every year</small></div><div class="cal__what"><b>HPD Property Registration</b><span>Required to collect rent and to bring a case in Housing Court.</span></div><span class="pill pill--ink">HPD</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Oct 1 to May 31<small>Heat season</small></div><div class="cal__what"><b>Heat and Hot Water Standards</b><span>The top source of Class C violations. We log temperatures and service boilers before it starts.</span></div><span class="pill pill--ink">HPD</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Dec 31<small>Every year</small></div><div class="cal__what"><b>Annual Boiler Inspection</b><span>Inspection and filing for low pressure boilers.</span></div><span class="pill pill--ink">DOB</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Dec 1 to 31<small>Every year</small></div><div class="cal__what"><b>Bed Bug Annual Filing</b><span>Infestation history filed for every rental building.</span></div><span class="pill pill--ink">HPD</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__date">Every 4 years<small>By community district</small></div><div class="cal__what"><b>Gas Piping Inspection (LL152)</b><span>Licensed master plumber inspection and certification.</span></div><span class="pill pill--ink">DOB</span></li>
-      <li class="cal__item" data-city="nyc" data-types="all large"><div class="cal__date">Every 5 years<small>Over 6 stories</small></div><div class="cal__what"><b>Facade Inspection (FISP)</b><span>Facade report by a qualified exterior wall inspector.</span></div><span class="pill pill--ink">DOB</span></li>
-      <!-- Jersey City -->
-      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__date">Each new tenant<small>And on change</small></div><div class="cal__what"><b>Landlord Registration Form</b><span>Filed with the City Clerk, or with the state for 3+ units. Tenant signs a copy.</span></div><span class="pill pill--ink">City / DCA</span></li>
-      <li class="cal__item" data-city="jc" data-types="all rc" hidden><div class="cal__date">Every year<small>Rent control</small></div><div class="cal__what"><b>Annual Landlord Registration Statement</b><span>Rents, move in dates and proof of insurance to the Office of Landlord / Tenant Relations.</span></div><span class="pill pill--ink">OLTR</span></li>
-      <li class="cal__item" data-city="jc" data-types="all pre78" hidden><div class="cal__date">At turnover<small>Pre 1978 units</small></div><div class="cal__what"><b>Lead Safe Certification</b><span>State required lead paint inspection for older rental units.</span></div><span class="pill pill--ink">NJ DCA</span></li>
-      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__date">Every 5 years<small>3+ units</small></div><div class="cal__what"><b>State Multiple Dwelling Inspection</b><span>Bureau of Housing Inspection cycle, plus registration with the state.</span></div><span class="pill pill--ink">NJ DCA</span></li>
-      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__date">Oct 1 to May 1<small>Heat season</small></div><div class="cal__what"><b>Heat Requirements</b><span>Minimum indoor temperatures under the local property maintenance code.</span></div><span class="pill pill--ink">City</span></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">January 1 to 15<small>Every year</small></div><div class="cal__what"><b>Window Guard and Lead Notices</b><span>Annual notices to each unit in buildings with three or more apartments.</span></div><button type="button" class="badge badge--neutral" data-tip="hpd">HPD</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all stab"><div class="cal__when">April 1 to July 31<small>Every year</small></div><div class="cal__what"><b>Rent Registration</b><span>Every stabilized unit, registered with the April 1 rent roll.</span></div><button type="button" class="badge badge--neutral" data-tip="dhcr">DHCR</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all large"><div class="cal__when">May 1<small>Every year</small></div><div class="cal__what"><b>Energy and Emissions Reports</b><span>Local Law 84 benchmarking and the Local Law 97 emissions report.</span></div><button type="button" class="badge badge--neutral" data-tip="ll97">DOB</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">September 1<small>Every year</small></div><div class="cal__what"><b>Property Registration</b><span>Required to collect rent and to bring a case in Housing Court.</span></div><button type="button" class="badge badge--neutral" data-tip="hpd">HPD</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">October 1 to May 31<small>Heat season</small></div><div class="cal__what"><b>Heat and Hot Water</b><span>A leading source of Class C violations. Boilers are serviced before the season opens.</span></div><button type="button" class="badge badge--neutral" data-tip="hpd">HPD</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">December 1 to 31<small>Every year</small></div><div class="cal__what"><b>Bed Bug Filing</b><span>Annual infestation history for every rental building.</span></div><button type="button" class="badge badge--neutral" data-tip="hpd">HPD</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">December 31<small>Every year</small></div><div class="cal__what"><b>Boiler Inspection</b><span>Annual inspection and filing for low pressure boilers.</span></div><button type="button" class="badge badge--neutral" data-tip="dob">DOB</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all"><div class="cal__when">Every Four Years<small>By community district</small></div><div class="cal__what"><b>Gas Piping Inspection</b><span>Local Law 152 inspection by a licensed master plumber.</span></div><button type="button" class="badge badge--neutral" data-tip="ll152">DOB</button></li>
+      <li class="cal__item" data-city="nyc" data-types="all large"><div class="cal__when">Every Five Years<small>Over six stories</small></div><div class="cal__what"><b>Facade Inspection</b><span>Facade report by a qualified exterior wall inspector.</span></div><button type="button" class="badge badge--neutral" data-tip="fisp">DOB</button></li>
+      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__when">Each New Tenancy<small>And on any change</small></div><div class="cal__what"><b>Landlord Registration Form</b><span>Filed with the City Clerk, or with the state for three or more units.</span></div><button type="button" class="badge badge--neutral" data-tip="njreg">City</button></li>
+      <li class="cal__item" data-city="jc" data-types="all rc" hidden><div class="cal__when">Every Year<small>Rent control</small></div><div class="cal__what"><b>Annual Registration Statement</b><span>Rents, move in dates and proof of insurance, filed with the city.</span></div><button type="button" class="badge badge--neutral" data-tip="rentcontrol">City</button></li>
+      <li class="cal__item" data-city="jc" data-types="all pre78" hidden><div class="cal__when">At Turnover<small>Built before 1978</small></div><div class="cal__what"><b>Lead Safe Certification</b><span>State required lead paint inspection of older rental units.</span></div><button type="button" class="badge badge--neutral" data-tip="leadsafe">State</button></li>
+      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__when">Every Five Years<small>Three or more units</small></div><div class="cal__what"><b>Multiple Dwelling Inspection</b><span>State inspection cycle, plus registration with the state.</span></div><button type="button" class="badge badge--neutral" data-tip="njdca">State</button></li>
+      <li class="cal__item" data-city="jc" data-types="all" hidden><div class="cal__when">October 1 to May 1<small>Heat season</small></div><div class="cal__what"><b>Heat Requirements</b><span>Minimum indoor temperatures under the local maintenance code.</span></div><button type="button" class="badge badge--neutral" data-tip="jcheat">City</button></li>
     </ol>
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section section--white" id="pricing">
+<!-- Pricing -->
+<section class="section section--low" id="pricing">
   <div class="wrap">
     <div class="head head--center">
-      <p class="eyebrow">Pricing</p>
-      <h2 class="h2">Clear Prices. No Markups. No Lock In.</h2>
-      <p class="lead">Most managers won't publish a number. Here's ours.</p>
+      <span class="overline">Pricing</span>
+      <h2 class="headline">Transparent Pricing, in Writing</h2>
+      <p class="lead">Three ways to engage. Every fee is stated in the agreement before work begins.</p>
     </div>
-
     <div class="plans">
-      <article class="plan rv">
-        <h3 class="h3">One Time Projects</h3>
-        <p class="plan__for">For a specific problem</p>
-        <div class="plan__price"><span class="ph">Fixed quote</span></div>
-        <p class="plan__sub">Agreed before we start</p>
-        <ul>
-          <li>Violation clearing, by building</li>
-          <li>A lapsed registration or filing</li>
-          <li>Permits and sign offs</li>
-          <li>Repairs and renovations</li>
+      <article class="card plan">
+        <div class="plan__top"><h3 class="title">Single Matter</h3></div>
+        <p class="plan__for">For one specific problem</p>
+        <div class="plan__price"><b class="ph">Fixed Quote</b></div>
+        <p class="plan__sub">Agreed before work begins</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Violation clearing</li>
+          <li><span class="ic" aria-hidden="true">check</span>Lapsed registrations or filings</li>
+          <li><span class="ic" aria-hidden="true">check</span>Permits and sign offs</li>
+          <li><span class="ic" aria-hidden="true">check</span>Repairs and renovations</li>
         </ul>
-        <a class="btn btn--ghost btn--block" href="#proposal" data-plan="project">Get a Quote</a>
+        <a class="btn btn--outlined btn--block sl" href="#proposal" data-plan="project">Request a Quote</a>
       </article>
-      <article class="plan plan--hi rv">
-        <span class="plan__flag">Most Popular</span>
-        <h3 class="h3">Compliance Plan</h3>
-        <p class="plan__for">You manage, we keep you legal</p>
-        <div class="plan__price"><span class="ph">$295</span><small>/ building / month</small></div>
-        <p class="plan__sub"><span class="ph">Up to 20 units. Larger buildings quoted.</span></p>
-        <ul>
-          <li>Every annual registration and filing</li>
-          <li>Weekly violation monitoring</li>
-          <li>Clearing of new violations</li>
-          <li>Repairs at cost when you need them</li>
+      <article class="card plan plan--featured">
+        <div class="plan__top"><h3 class="title">Compliance Plan</h3><span class="badge badge--ok">Most Chosen</span></div>
+        <p class="plan__for">You manage; we keep you compliant</p>
+        <div class="plan__price"><b class="ph">$295</b><span>per building, monthly</span></div>
+        <p class="plan__sub ph">Up to 20 units; larger buildings quoted</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Every annual registration</li>
+          <li><span class="ic" aria-hidden="true">check</span>Weekly violation monitoring</li>
+          <li><span class="ic" aria-hidden="true">check</span>Clearing of new violations</li>
+          <li><span class="ic" aria-hidden="true">check</span>Repairs at cost on request</li>
         </ul>
-        <a class="btn btn--primary btn--block" href="#proposal" data-plan="compliance">Start With Compliance</a>
+        <a class="btn btn--filled btn--block sl" href="#proposal" data-plan="compliance">Start the Compliance Plan</a>
       </article>
-      <article class="plan rv">
-        <h3 class="h3">Full Management</h3>
-        <p class="plan__for">Hand us the whole building</p>
-        <div class="plan__price"><span class="ph">From 4%</span><small>of rent collected</small></div>
-        <p class="plan__sub"><span class="ph">Minimum $750 / month</span></p>
-        <ul>
-          <li>Everything in the Compliance Plan</li>
-          <li>Rent, books and monthly report</li>
-          <li>Residents, staff and vendors</li>
-          <li>No fee on vacant units</li>
+      <article class="card plan">
+        <div class="plan__top"><h3 class="title">Full Management</h3></div>
+        <p class="plan__for">The entire building</p>
+        <div class="plan__price"><b class="ph">From 4%</b><span>of <button type="button" class="term" data-tip="collected">collected rent</button></span></div>
+        <p class="plan__sub ph">Minimum $750 per month</p>
+        <ul class="check-list">
+          <li><span class="ic" aria-hidden="true">check</span>Everything in Compliance</li>
+          <li><span class="ic" aria-hidden="true">check</span>Rent, accounting and reporting</li>
+          <li><span class="ic" aria-hidden="true">check</span>Residents, staff and vendors</li>
+          <li><span class="ic" aria-hidden="true">check</span>No fee on vacant units</li>
         </ul>
-        <a class="btn btn--ghost btn--block" href="#proposal" data-plan="full">Get a Proposal</a>
+        <a class="btn btn--outlined btn--block sl" href="#proposal" data-plan="full">Request a Proposal</a>
       </article>
     </div>
 
-    <div class="pricing" style="margin-top:28px">
-      <div class="calc rv">
-        <h3 class="h3">Estimate Full Management</h3>
-        <p class="muted" style="margin:6px 0 20px;font-size:.92rem">Move the slider to your building. The estimate updates as you go.</p>
-        <div class="calc__row">
-          <div class="field">
-            <div class="range-out"><label for="units">Units</label><output id="unitsOut" for="units">16</output></div>
-            <input class="range" type="range" id="units" min="3" max="120" step="1" value="16">
+    <div class="estimator">
+      <div class="card">
+        <h3 class="title">Full Management Estimate</h3>
+        <div class="est__row">
+          <div class="slider-field">
+            <label for="units"><span>Units</span><output id="unitsOut" for="units">16</output></label>
+            <input class="slider" type="range" id="units" min="3" max="120" step="1" value="16">
           </div>
-          <div class="field">
-            <label for="rent">Average monthly rent</label>
-            <input class="input" id="rent" inputmode="numeric" value="2,400">
-          </div>
+          <div class="tf"><input id="rent" inputmode="numeric" placeholder=" " value="2,400"><label for="rent">Average Monthly Rent</label></div>
         </div>
         <ul class="tiers" id="tiers">
-          <li data-min="3" data-max="20"><span>3 to 20 units</span><span class="ph">6%</span></li>
-          <li data-min="21" data-max="60"><span>21 to 60 units</span><span class="ph">5%</span></li>
-          <li data-min="61" data-max="9999"><span>61+ units</span><span class="ph">4%</span></li>
+          <li class="tag" data-min="3" data-max="20"><span class="ph">3 to 20 Units: 6%</span></li>
+          <li class="tag" data-min="21" data-max="60"><span class="ph">21 to 60 Units: 5%</span></li>
+          <li class="tag" data-min="61" data-max="99999"><span class="ph">61 or More: 4%</span></li>
         </ul>
-        <div class="calc__out" aria-live="polite">
-          <div><small>Estimated monthly fee</small><strong id="feeOut">$2,304</strong></div>
-          <div><small>Per unit per month</small><strong id="perOut">$144</strong></div>
+        <div class="est__out" aria-live="polite">
+          <div><small>Estimated Monthly Fee</small><strong id="feeOut">$2,304</strong></div>
+          <div><small>Per Unit, Monthly</small><strong id="perOut">$144</strong></div>
         </div>
-        <p class="calc__fine"><span class="ph">Leasing: one month's rent, paid only when a unit is filled. Renewals free. No setup fee.</span> Your proposal confirms the final number.</p>
+        <p class="note"><span class="ic" aria-hidden="true">info</span><span>An estimate for full management only, assuming full occupancy. Final fees are set in a written management agreement after a building review. <span class="ph">Leasing is one month's rent, charged only when a unit is leased.</span></span></p>
       </div>
-      <div class="promises rv">
-        <h3>What You Get in Writing</h3>
-        <div class="promise"><div class="promise__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Same business day replies</b><span>To owner calls and emails, from a partner or your building manager.</span></div></div>
-        <div class="promise"><div class="promise__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b>Vendor invoices at cost</b><span>The original bill attached to your statement. Never a markup.</span></div></div>
-        <div class="promise"><div class="promise__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><b>Report by the 10th</b><span>Rent, spend, violations and filings for every building, every month.</span></div></div>
-        <div class="promise"><div class="promise__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div><div><b>30 day exit, no fee</b><span>Every file, key and login handed over if you ever leave.</span></div></div>
+      <div class="card">
+        <h3 class="title">What the Agreement Guarantees</h3>
+        <ul class="terms-list">
+          <li><span class="ic" aria-hidden="true">schedule</span><div><b>Same Day Replies</b><span class="d">Owner calls and emails answered the same business day.</span></div></li>
+          <li><span class="ic" aria-hidden="true">receipt_long</span><div><b>Invoices at Cost</b><span class="d">The original vendor invoice, with no markup.</span></div></li>
+          <li><span class="ic" aria-hidden="true">calendar_month</span><div><b>Report by the 10th</b><span class="d">Rent, spending, violations and filings, every month.</span></div></li>
+          <li><span class="ic" aria-hidden="true">lock</span><div><b>Thirty Day Exit</b><span class="d">No termination fee and a complete handover.</span></div></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SWITCHING -->
-<section class="section section--dark">
+<!-- Transition -->
+<section class="section section--primary">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Switching Managers</p>
-      <h2 class="h2">Taking Over Takes 30 Days. You Do One Phone Call.</h2>
-      <p class="lead">Most owners stay with a bad manager because switching sounds worse. We handle the notice, the hand over and the residents.</p>
+      <span class="overline">Changing Managers</span>
+      <h2 class="headline">A Complete Takeover in 30 Days</h2>
+      <p class="lead">We coordinate notice to your current manager, the handover of records and deposits, and introductions to residents.</p>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="step__n"><b>1</b><i></i></div><div class="step__when">Day 1</div><h3 class="h3">Building Review</h3><p>We pull every open violation, filing and lease, then walk the building with you.</p></div>
-      <div class="step rv"><div class="step__n"><b>2</b><i></i></div><div class="step__when">Days 2 to 10</div><h3 class="h3">Hand Over</h3><p>We send notice to your current manager and collect books, deposits, keys and vendor contracts.</p></div>
-      <div class="step rv"><div class="step__n"><b>3</b><i></i></div><div class="step__when">Days 10 to 20</div><h3 class="h3">Residents and Rent</h3><p>Every resident gets a welcome letter, portal access and the new emergency line. Rent moves with no gap.</p></div>
-      <div class="step rv"><div class="step__n"><b>4</b><i></i></div><div class="step__when">Day 30</div><h3 class="h3">Your First Report</h3><p>A full baseline: rent roll, violations, filings due and a 90 day fix list with costs.</p></div>
+      <div class="step"><div class="step__top"><span class="step__n">1</span><span class="step__when">Day 1</span></div><h3>Building Review</h3><p>Every open violation, filing and lease reviewed, then a walkthrough with you.</p></div>
+      <div class="step"><div class="step__top"><span class="step__n">2</span><span class="step__when">Days 2 to 10</span></div><h3>Records Handover</h3><p>Books, security deposits, keys and vendor contracts collected from the prior manager.</p></div>
+      <div class="step"><div class="step__top"><span class="step__n">3</span><span class="step__when">Days 10 to 20</span></div><h3>Residents and Rent</h3><p>Each resident receives a welcome letter, portal access and the emergency line.</p></div>
+      <div class="step"><div class="step__top"><span class="step__n">4</span><span class="step__when">Day 30</span></div><h3>First Owner Report</h3><p>A baseline of rents, violations and filings, with a costed 90 day plan.</p></div>
     </div>
   </div>
 </section>
 
-<!-- RESULTS -->
+<!-- Examples -->
 <section class="section" id="results">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Examples</p>
-      <h2 class="h2">What a First 90 Days Looks Like.</h2>
-      <p class="lead">Three typical buildings and what we would do first. Real buildings, with their owners' permission, replace these before launch.</p>
+      <span class="overline">Examples</span>
+      <h2 class="headline">What the First 90 Days Look Like</h2>
+      <p class="lead">Three common starting points and the work we would do first.</p>
     </div>
     <div class="cases">
-      <article class="case rv">
-        <div class="case__meta"><span class="pill pill--ink">Example</span><span class="ph">16 units</span><span>·</span><span class="ph">Bay Ridge</span><span>·</span><span class="ph">Rent stabilized</span></div>
-        <div class="case__metric"><span class="case__from ph">41</span><span class="case__to ph">3</span></div>
-        <div class="case__label">Open HPD violations</div>
-        <p class="ph">Most conditions are already fixed and only need proof filed. Certify those in month one, repair the rest, then keep the count near zero with weekly checks.</p>
+      <article class="card case">
+        <div class="case__meta"><span>16 Units, Bay Ridge</span><button type="button" class="badge badge--tertiary" data-tip="illustrative">Illustrative</button></div>
+        <div class="case__metric"><span class="case__from">41</span><span class="case__to">3</span></div>
+        <div class="case__label">Open HPD Violations</div>
+        <p>A rent stabilized walk up. Most conditions are already repaired and only need certification. Certify those in month one, repair the rest, then hold the count near zero with weekly review.</p>
       </article>
-      <article class="case rv">
-        <div class="case__meta"><span class="pill pill--ink">Example</span><span class="ph">8 units + 2 stores</span><span>·</span><span class="ph">Carroll Gardens</span></div>
-        <div class="case__metric"><span class="case__from ph">$18,400</span><span class="case__to ph">$0</span></div>
-        <div class="case__label">ECB penalties owed</div>
-        <p class="ph">Work done without a permit and a facade violation. Legalize the work with an architect, get sign offs, cure and certify, and ask for penalty relief.</p>
+      <article class="card case">
+        <div class="case__meta"><span>10 Units, Carroll Gardens</span><button type="button" class="badge badge--tertiary" data-tip="illustrative">Illustrative</button></div>
+        <div class="case__metric"><span class="case__from">$18,400</span><span class="case__to">$0</span></div>
+        <div class="case__label">ECB Penalties Outstanding</div>
+        <p>Eight apartments over two stores, with work done without a permit and a facade violation. Legalize the work with an architect, obtain sign offs, certify the cure and request penalty relief.</p>
       </article>
-      <article class="case rv">
-        <div class="case__meta"><span class="pill pill--ink">Example</span><span class="ph">24 units</span><span>·</span><span class="ph">Jersey City Heights</span><span>·</span><span class="ph">Rent controlled</span></div>
-        <div class="case__metric"><span class="case__from ph">9 days</span><span class="case__to ph">2 days</span></div>
-        <div class="case__label">Average days to finish a repair</div>
-        <p class="ph">Registration statements behind and no lead safe certificates. File the statements, certify every older unit, and give residents a repair line that answers.</p>
+      <article class="card case">
+        <div class="case__meta"><span>24 Units, Jersey City</span><button type="button" class="badge badge--tertiary" data-tip="illustrative">Illustrative</button></div>
+        <div class="case__metric"><span class="case__from">9 Days</span><span class="case__to">2 Days</span></div>
+        <div class="case__label">Average Repair Time</div>
+        <p>A rent controlled building in The Heights, with registration statements behind and no lead safe certifications. File the statements, certify each older unit and give residents a repair line that answers.</p>
       </article>
     </div>
+    <p class="note"><span class="ic" aria-hidden="true">info</span><span>Illustrative examples based on common situations. They are not specific client results, and outcomes depend on each building's conditions and agency timelines.</span></p>
   </div>
 </section>
 
-<!-- ABOUT / OWNERS -->
-<section class="section section--white" id="about">
-  <div class="wrap owners">
+<!-- Company -->
+<section class="section section--low" id="company">
+  <div class="wrap company">
     <div>
-      <p class="eyebrow">Owner Operated</p>
-      <h2 class="h2">You Get the Partners, Not a Call Center.</h2>
-      <p class="lead">We started this firm because we own and run buildings ourselves, and we couldn't find a manager who treated a 12 unit walk up like it mattered. One of us lives in South Brooklyn, one on the Upper West Side. Your building is never far from one of us.</p>
-      <div class="creds">
-        <span class="pill pill--ink ph">Licensed NY Real Estate Broker</span>
-        <span class="pill pill--ink ph">Licensed NJ Property Manager</span>
-        <span class="pill pill--ink ph">Fully Insured</span>
-        <span class="pill pill--ink ph">AppFolio Portals</span>
-      </div>
-      <div style="margin-top:28px"><a class="btn btn--primary" href="#proposal">Talk to a Partner</a></div>
+      <span class="overline">Company</span>
+      <h2 class="headline">Partner Led by Design</h2>
+      <p class="lead">We own and operate buildings ourselves. Martingale exists because small and mid size buildings deserve the same attention as large ones, from people who answer for the result.</p>
+      <ul class="principles">
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">verified</span></span><div><b>Accountable People</b><span class="d">Every building has a named manager and a partner who knows it.</span></div></li>
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">receipt_long</span></span><div><b>Open Books</b><span class="d">Statements, invoices and work orders visible in your owner portal.</span></div></li>
+        <li><span class="icon-box"><span class="ic" aria-hidden="true">shield</span></span><div><b>Compliance First</b><span class="d">Deadlines met before they become violations, not after.</span></div></li>
+      </ul>
     </div>
-    <div class="people">
-      <div class="person rv"><div class="person__photo" aria-hidden="true">A</div><div class="person__body"><b class="ph">Partner Name</b><span class="ph">Founding Partner · South Brooklyn</span><p class="ph">Owns and manages buildings in Bay Ridge. Leads repairs, permits and construction.</p></div></div>
-      <div class="person rv"><div class="person__photo" aria-hidden="true">B</div><div class="person__body"><b class="ph">Partner Name</b><span class="ph">Managing Partner · Upper West Side</span><p class="ph">Runs compliance, registrations and owner reporting across every building.</p></div></div>
+    <div class="card">
+      <h3 class="title" style="margin-bottom:16px">Partners</h3>
+      <div class="partners">
+        <div class="partner"><span class="avatar"><span class="ic" aria-hidden="true">location_on</span></span><div><b class="ph">Founding Partner</b><span>South Brooklyn</span></div></div>
+        <div class="partner"><span class="avatar"><span class="ic" aria-hidden="true">location_on</span></span><div><b class="ph">Managing Partner</b><span>Upper West Side</span></div></div>
+      </div>
+      <div class="creds">
+        <span class="tag ph">Licensed New York Broker</span>
+        <span class="tag ph">New Jersey Licensed</span>
+        <span class="tag ph">Fully Insured</span>
+        <span class="tag ph">Online Owner Portal</span>
+      </div>
     </div>
   </div>
 </section>
@@ -538,119 +523,114 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="head head--center">
-      <p class="eyebrow">Questions</p>
-      <h2 class="h2">What Owners Ask Before They Call.</h2>
+      <span class="overline">Questions</span>
+      <h2 class="headline">Questions From Owners</h2>
     </div>
     <div class="faq">
-      <details><summary>Can I hire you just to clear violations, without full management?</summary><p>Yes. Many owners start with a one time violation project or the Compliance Plan and keep managing the rest themselves. We quote the project up front, before any work starts.</p></details>
-      <details><summary>My contractor already fixed it. Why is the violation still open?</summary><p>Because the city doesn't know. Most HPD and DOB violations stay open until someone files a certification of correction, sometimes with photos, affidavits or a reinspection. Old open violations can also be dismissed when the condition is long gone. That paperwork is a big part of what we do.</p></details>
-      <details><summary>Do you handle permits and work done without a permit?</summary><p>Yes. We work with licensed architects, engineers and expediters to file in DOB NOW, legalize past work, get sign offs and clear the related ECB penalties. In Jersey City we handle construction permits and code enforcement directly with the city.</p></details>
-      <details><summary>Do you manage rent stabilized and rent controlled buildings?</summary><p>Yes, in both cities. That means DHCR registration, stabilized lease renewals and riders in New York, and annual registration statements with the Office of Landlord / Tenant Relations in Jersey City.</p></details>
-      <details><summary>What size buildings do you take on?</summary><p>Mostly 3 to 100 units: brownstones, walk ups, mixed use with storefronts and small elevator buildings. If yours is outside that range, ask. We'll tell you honestly if we are the right fit.</p></details>
-      <details><summary>How fast can you take over from my current manager?</summary><p>Usually 30 days from signing, depending on your current contract's notice period. We handle the notice, the hand over of books and deposits, and the letters to residents.</p></details>
-      <details><summary>How do I see what you are doing?</summary><p>Through an online owner portal with your statements, invoices, work orders and filings, plus a written report by the 10th of every month. And you can always call a partner. Our <a href="/owner-guide/">Owner Guide</a> shows what a good report should include.</p></details>
+      <details><summary class="sl">Can we engage you only to clear violations?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Yes. Many owners begin with a single matter or the Compliance Plan and continue to manage the rest themselves. Each matter is quoted before work begins.</p></details>
+      <details><summary class="sl">The repair is done. Why is the violation still open?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Because the agency has not been told. Most HPD and DOB violations remain open until a certification of correction is filed, sometimes with photographs, affidavits or a reinspection. Older violations can often be dismissed once the condition is gone.</p></details>
+      <details><summary class="sl">Do you handle permits and work done without a permit?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Yes. We coordinate licensed architects, engineers and expediters to file in DOB NOW, legalize prior work, obtain sign offs and resolve related ECB penalties. In Jersey City we work directly with the city's construction and code offices.</p></details>
+      <details><summary class="sl">Do you manage rent stabilized and rent controlled buildings?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Yes, in both cities: DHCR registration and stabilized renewals in New York, and annual registration statements with the Office of Landlord Tenant Relations in Jersey City.</p></details>
+      <details><summary class="sl">What size buildings do you take on?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Generally 3 to 100 units: brownstones, walk ups, mixed use buildings with storefronts, and small elevator buildings. If your building falls outside that range, we will tell you plainly whether we are the right fit.</p></details>
+      <details><summary class="sl">How quickly can you take over from our current manager?<span class="ic" aria-hidden="true">expand_more</span></summary><p>Usually within 30 days of signing, subject to your current agreement's notice period. We handle the notice, the transfer of records and deposits, and the letters to residents.</p></details>
+      <details><summary class="sl">Are you a law firm?<span class="ic" aria-hidden="true">expand_more</span></summary><p>No. Martingale is a property management company. We handle filings, repairs and agency processes, and we work alongside your attorney on legal matters such as litigation or lease disputes.</p></details>
     </div>
+    <p style="text-align:center;margin:20px 0 0"><a href="/owner-guide/">More in the Owner Guide</a></p>
   </div>
 </section>
 
-<!-- PROPOSAL -->
+<!-- Proposal -->
 <span id="contact" class="anchor"></span>
-<section class="section section--dark" id="proposal">
+<section class="section section--low" id="proposal">
   <div class="wrap proposal">
     <div>
-      <p class="eyebrow">Free Building Review</p>
-      <h2 class="h2">Tell Us About Your Building. We'll Show You What We'd Fix First.</h2>
-      <p class="lead">Within one business day you get a call from a partner and a written review: open violations, filings due, and a price for the work.</p>
-      <ul class="contact-lines">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Owners, Mon to Fri 8 to 7</small><a href="tel:+17185550142" class="ph">(718) 555 0142</a></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><div><small>Email</small><a href="mailto:owners@example.com" class="ph">owners@example.com</a></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Offices</small><span class="ph" style="color:#fff;font-weight:600">Bay Ridge, Brooklyn · Upper West Side</span></div></li>
+      <span class="overline">Request a Proposal</span>
+      <h2 class="headline">Tell Us About the Building</h2>
+      <p class="lead">A partner reviews every request personally.</p>
+      <ol class="next">
+        <li><span class="step__n">1</span><div><b>A Call Within One Business Day</b><span class="d">To understand the building and what you need.</span></div></li>
+        <li><span class="step__n">2</span><div><b>A Written Building Review</b><span class="d">Open violations, filings due and repair priorities.</span></div></li>
+        <li><span class="step__n">3</span><div><b>A Fixed Proposal</b><span class="d">Scope and fees in writing, with no obligation.</span></div></li>
+      </ol>
+      <ul class="contact">
+        <li><span class="ic" aria-hidden="true">call</span><div><small>Owners, Monday to Friday, 8 to 7</small><a href="tel:+17185550142" class="ph">(718) 555 0142</a></div></li>
+        <li><span class="ic" aria-hidden="true">mail</span><div><small>Email</small><a href="mailto:owners@example.com" class="ph">owners@example.com</a></div></li>
+        <li><span class="ic" aria-hidden="true">location_on</span><div><small>Offices</small><strong class="ph">Bay Ridge, Brooklyn and Upper West Side</strong></div></li>
       </ul>
-      <div class="proposal__art" aria-hidden="true">
-        <!-- Line drawing of a Brooklyn walk up -->
-        <svg viewBox="0 0 360 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 196h320" opacity=".5"/>
-          <path d="M40 196V46h120v150M160 196V30h140v166"/>
-          <path d="M34 46h132M36 40h128M154 30h152M156 24h148"/>
-          <g opacity=".85">
-            <rect x="56" y="62" width="22" height="30"/><rect x="88" y="62" width="22" height="30"/><rect x="120" y="62" width="22" height="30"/>
-            <rect x="56" y="108" width="22" height="30"/><rect x="88" y="108" width="22" height="30"/><rect x="120" y="108" width="22" height="30"/>
-            <path d="M84 196v-36a15 15 0 0 1 30 0v36"/><path d="M70 196l6-14h46l6 14" opacity=".6"/>
-            <rect x="178" y="48" width="24" height="32"/><rect x="218" y="48" width="24" height="32"/><rect x="258" y="48" width="24" height="32"/>
-            <rect x="178" y="96" width="24" height="32"/><rect x="218" y="96" width="24" height="32"/><rect x="258" y="96" width="24" height="32"/>
-            <path d="M172 144h116v52H172z"/><path d="M180 152h44v36h-44zM236 152h44v36h-44z" opacity=".6"/><path d="M172 144l8-8h100l8 8" opacity=".7"/>
-          </g>
-          <g stroke="#e3a98f" opacity=".9">
-            <path d="M212 84h40v4h-40zM212 132h40v4h-40z"/><path d="M216 88l32 44M248 88l-32 44" opacity=".7"/>
-          </g>
-        </svg>
-      </div>
     </div>
 
     <div class="wizard" id="wizard">
-      <div class="wizard__bar"><i id="wBar"></i></div>
-      <div class="wizard__head"><h3>Free Building Review</h3><span id="wCount">Step 1 of 4</span></div>
+      <div class="lin"><i id="wBar"></i></div>
+      <div class="wizard__head"><h3 class="title">Building Review Request</h3><span id="wCount">Step 1 of 3</span></div>
       <form id="wForm" novalidate>
         <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
         <fieldset class="wstep is-on" data-step="1">
-          <legend>What do you need help with?</legend>
-          <div class="opts">
-            <label class="opt"><input type="checkbox" name="need" value="violations"><span>Clearing violations</span></label>
-            <label class="opt"><input type="checkbox" name="need" value="registrations"><span>Registrations and filings</span></label>
-            <label class="opt"><input type="checkbox" name="need" value="repairs"><span>Repairs and maintenance</span></label>
-            <label class="opt"><input type="checkbox" name="need" value="permits"><span>Permits or renovation</span></label>
-            <label class="opt"><input type="checkbox" name="need" value="full"><span>Full management</span></label>
-            <label class="opt"><input type="checkbox" name="need" value="switch"><span>Switching managers</span></label>
+          <legend class="sr-only">Services needed</legend>
+          <div class="wgroup">
+            <span class="wgroup__label">Services Needed</span>
+            <div class="chips" data-group="need" data-multi="1">
+              <button type="button" class="chip sl" data-value="violations" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Violations</button>
+              <button type="button" class="chip sl" data-value="registrations" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Registrations</button>
+              <button type="button" class="chip sl" data-value="repairs" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Repairs</button>
+              <button type="button" class="chip sl" data-value="permits" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Permits</button>
+              <button type="button" class="chip sl" data-value="full" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Full Management</button>
+              <button type="button" class="chip sl" data-value="switch" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Changing Managers</button>
+            </div>
+          </div>
+          <div class="wgroup">
+            <span class="wgroup__label">Location</span>
+            <div class="chips" data-group="area">
+              <button type="button" class="chip sl" data-value="South Brooklyn" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>South Brooklyn</button>
+              <button type="button" class="chip sl" data-value="Downtown Brooklyn" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Downtown Brooklyn</button>
+              <button type="button" class="chip sl" data-value="Upper West Side" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Upper West Side</button>
+              <button type="button" class="chip sl" data-value="Jersey City" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Jersey City</button>
+              <button type="button" class="chip sl" data-value="Other" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Elsewhere</button>
+            </div>
           </div>
         </fieldset>
         <fieldset class="wstep" data-step="2">
-          <legend>Where is the building?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="area" value="South Brooklyn"><span>South Brooklyn</span></label>
-            <label class="opt"><input type="radio" name="area" value="Downtown Brooklyn"><span>Downtown Brooklyn</span></label>
-            <label class="opt"><input type="radio" name="area" value="Upper West Side"><span>Upper West Side</span></label>
-            <label class="opt"><input type="radio" name="area" value="Jersey City"><span>Jersey City</span></label>
-            <label class="opt"><input type="radio" name="area" value="Other NYC"><span>Elsewhere in NYC</span></label>
-            <label class="opt"><input type="radio" name="area" value="Other NJ"><span>Elsewhere in NJ</span></label>
+          <legend class="sr-only">About the building</legend>
+          <div class="wgroup">
+            <span class="wgroup__label">Units</span>
+            <div class="chips" data-group="size">
+              <button type="button" class="chip sl" data-value="1-5" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>1 to 5</button>
+              <button type="button" class="chip sl" data-value="6-20" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>6 to 20</button>
+              <button type="button" class="chip sl" data-value="21-60" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>21 to 60</button>
+              <button type="button" class="chip sl" data-value="61+" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>61 or More</button>
+            </div>
           </div>
-          <div class="field" style="margin-top:14px">
-            <label for="wAddr">Building address <span class="muted" style="font-weight:400">(optional, speeds up the review)</span></label>
-            <input class="input" id="wAddr" name="address" autocomplete="street-address" placeholder="412 Ovington Avenue">
+          <div class="wgroup">
+            <span class="wgroup__label">Applies to the Building</span>
+            <div class="chips" data-group="trait" data-multi="1">
+              <button type="button" class="chip sl" data-value="regulated" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Rent Regulated</button>
+              <button type="button" class="chip sl" data-value="commercial" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Commercial Space</button>
+              <button type="button" class="chip sl" data-value="multiple" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Several Buildings</button>
+            </div>
+          </div>
+          <div class="wgroup">
+            <div class="tf"><input id="wAddr" name="address" autocomplete="street-address" placeholder=" "><label for="wAddr">Building Address (Optional)</label></div>
           </div>
         </fieldset>
         <fieldset class="wstep" data-step="3">
-          <legend>About the building</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="size" value="1-5"><span>1 to 5 units</span></label>
-            <label class="opt"><input type="radio" name="size" value="6-20"><span>6 to 20 units</span></label>
-            <label class="opt"><input type="radio" name="size" value="21-60"><span>21 to 60 units</span></label>
-            <label class="opt"><input type="radio" name="size" value="61+"><span>61+ units or several buildings</span></label>
+          <legend class="sr-only">Contact details</legend>
+          <div class="wfields">
+            <div class="tf full"><input id="wName" name="name" autocomplete="name" placeholder=" " required><label for="wName">Full Name</label></div>
+            <div class="tf"><input id="wPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="wPhone">Phone</label></div>
+            <div class="tf"><input id="wEmail" name="email" type="email" autocomplete="email" placeholder=" " required><label for="wEmail">Email</label></div>
+            <div class="tf full"><textarea id="wNote" name="note" rows="3" placeholder=" "></textarea><label for="wNote">Notes (Optional)</label></div>
           </div>
-          <div class="opts" style="margin-top:10px">
-            <label class="opt"><input type="checkbox" name="trait" value="stabilized"><span>Rent stabilized or controlled</span></label>
-            <label class="opt"><input type="checkbox" name="trait" value="retail"><span>Has storefronts or offices</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="wstep" data-step="4">
-          <legend>Where should we send your review?</legend>
-          <div class="wgrid">
-            <div class="field full"><label for="wName">Name</label><input class="input" id="wName" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="wPhone">Phone</label><input class="input" id="wPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-            <div class="field"><label for="wEmail">Email</label><input class="input" id="wEmail" name="email" type="email" autocomplete="email" required></div>
-            <div class="field full"><label for="wNote">Anything urgent? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="textarea" id="wNote" name="note" rows="3" placeholder="A hearing date, a notice you got, a repair that can't wait"></textarea></div>
-          </div>
+          <p class="consent">By submitting, you agree that Martingale may contact you about your building by phone, text or email. We do not sell or share your information. See our <a href="#">Privacy Policy</a>.</p>
         </fieldset>
         <p class="wizard__err" id="wErr" role="alert"></p>
         <div class="wizard__nav">
-          <button class="btn btn--ghost" type="button" id="wBack" hidden>Back</button>
-          <button class="btn btn--primary" type="button" id="wNext">Continue</button>
+          <button class="btn btn--text sl" type="button" id="wBack" hidden>Back</button>
+          <button class="btn btn--filled sl" type="button" id="wNext">Continue</button>
         </div>
-        <p class="wizard__fine">A partner calls you within one business day. We never sell or share your details.</p>
       </form>
       <div class="wizard__done" id="wDone" role="status">
-        <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h3>Got It. We're On It.</h3>
-        <p>A partner will call you within one business day with your building review. Something urgent? Call <a href="tel:+17185550142" class="ph">(718) 555 0142</a>.</p>
+        <span class="icon-box"><span class="ic" aria-hidden="true">task_alt</span></span>
+        <h3 class="title">Request Received</h3>
+        <p>A partner will call within one business day. For anything urgent, call <a href="tel:+17185550142" class="ph">(718) 555 0142</a>.</p>
       </div>
     </div>
   </div>
@@ -662,52 +642,51 @@
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <a class="brand" href="#top"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#143038"/><text x="11" y="29.5" font-family="Newsreader, Georgia, serif" font-size="29" font-weight="500" fill="#fff">b</text></svg><span class="brand__name">Borough<small>Property Management</small></span></a>
-        <p class="footer__about">Repairs, violations, registrations, permits and full management for buildings in Brooklyn, the Upper West Side and Jersey City.</p>
+        <a class="brand" href="#top"><svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#35675a"/><rect x="8" y="19" width="4.5" height="7" rx="1.2" fill="#c6ebdc"/><rect x="14.75" y="14" width="4.5" height="12" rx="1.2" fill="#e8f6f0"/><rect x="21.5" y="8" width="4.5" height="18" rx="1.2" fill="#ffffff"/></svg><span class="brand__text"><span class="brand__name">Martingale</span><span class="brand__sub">Property Management</span></span></a>
+        <p class="footer__about">Property management and building compliance for residential and mixed use buildings in Brooklyn, the Upper West Side and Jersey City.</p>
       </div>
       <div>
         <h4>Services</h4>
         <ul><li><a href="#services">Repairs and Maintenance</a></li><li><a href="#services">Violation Clearing</a></li><li><a href="#services">Registrations and Filings</a></li><li><a href="#services">Permits and Renovations</a></li><li><a href="#services">Full Management</a></li></ul>
       </div>
       <div>
-        <h4>Areas</h4>
-        <ul><li><a href="/owner-guide/">Owner Guide</a></li><li><a href="#areas">South Brooklyn</a></li><li><a href="#areas">Downtown Brooklyn</a></li><li><a href="#areas">Upper West Side</a></li><li><a href="#areas">Jersey City</a></li></ul>
+        <h4>Resources</h4>
+        <ul><li><a href="#lookup">Building Lookup</a></li><li><a href="#compliance">Compliance Calendar</a></li><li><a href="/owner-guide/">Owner Guide</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#proposal">Request a Proposal</a></li></ul>
       </div>
       <div>
         <h4>Residents</h4>
-        <div class="resident-box">
-          <p>Emergency (no heat, leak, no water): <a href="tel:+17185550199"><b class="ph">(718) 555 0199</b></a>, any hour.</p>
-          <a class="btn btn--light btn--sm ph" href="#">Pay Rent</a>
-          <a class="btn btn--ghost btn--sm ph" href="#" style="color:#fff;border-color:#2c4157">Request a Repair</a>
-          <a class="btn btn--ghost btn--sm ph" href="#" style="color:#fff;border-color:#2c4157">Owner Login</a>
+        <div class="res-card">
+          <p>No heat, a leak or no water: call <a href="tel:+17185550199" class="ph"><b>(718) 555 0199</b></a> at any hour.</p>
+          <a class="btn btn--tonal sl ph" href="#">Pay Rent</a>
+          <a class="btn btn--outlined sl ph" href="#">Request a Repair</a>
         </div>
       </div>
     </div>
-    <div class="footer__base">
-      <span>© 2026 <span class="ph">Borough Property Management LLC</span> · <span class="ph">NY Broker License #0000000</span> · Equal Housing Opportunity</span>
-      <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Fair Housing Notice</a><a href="#">Accessibility</a></nav>
+    <div class="legal">
+      <p>Martingale Property Management is a property management company. It is not a law firm, an architecture or engineering firm, or a government agency, and nothing on this site is legal advice. Permit filings that require a licensed professional are prepared by licensed architects, engineers or expediters.</p>
+      <p>Building Lookup results come from NYC Open Data and may not reflect the most current agency records. The compliance calendar is general guidance; requirements vary by building. Fees shown are estimates; final terms are set in a written management agreement. Examples are illustrative and are not specific client results.</p>
+      <p>We do business in accordance with the federal Fair Housing Act and New York and New Jersey fair housing laws. Equal Housing Opportunity. <span class="ph">New York Real Estate Broker License No. 0000000. New Jersey License No. 0000000.</span> <a href="#">Standard Operating Procedures</a> and the <a href="#">New York State Housing and Anti Discrimination Notice</a>.</p>
+      <div class="legal__base"><span>© 2026 <span class="ph">Martingale Property Management LLC</span></span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></nav></div>
     </div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar">
-  <a class="btn btn--ghost" href="tel:+17185550142">Call</a>
-  <a class="btn btn--primary" href="#proposal">Free Review</a>
-</div>
-
-<button class="draft-chip" type="button" id="draftChip" aria-pressed="false"><i></i><span>Show Placeholders</span></button>
+<a class="fab sl" id="fab" href="#proposal"><span class="ic" aria-hidden="true">description</span>Request a Proposal</a>
+<button class="chip draft-chip sl" type="button" id="draftChip" aria-pressed="false"><span class="ic" aria-hidden="true">check</span>Show Placeholders</button>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can I hire you just to clear violations, without full management?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many owners start with a one time violation project or the Compliance Plan and keep managing the rest themselves." } },
-    { "@type": "Question", "name": "My contractor already fixed it. Why is the violation still open?", "acceptedAnswer": { "@type": "Answer", "text": "Most HPD and DOB violations stay open until someone files a certification of correction. That paperwork is a big part of what we do." } },
+    { "@type": "Question", "name": "Can we engage you only to clear violations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many owners begin with a single matter or the Compliance Plan and continue to manage the rest themselves." } },
+    { "@type": "Question", "name": "The repair is done. Why is the violation still open?", "acceptedAnswer": { "@type": "Answer", "text": "Most HPD and DOB violations remain open until a certification of correction is filed." } },
     { "@type": "Question", "name": "Do you manage rent stabilized and rent controlled buildings?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in New York City and Jersey City." } }
   ]
 }
 </script>
-<script src="/assets/home.js?v=712f58e277" defer></script>
+<script src="/assets/home.js?v=29f4a35cc2" defer></script>
 </body>
 </html>
